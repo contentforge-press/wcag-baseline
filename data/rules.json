@@ -1,0 +1,101 @@
+{
+  "image-alt": {
+    "wcag": "1.1.1", "level": "A", "component": "Image component",
+    "zh_title": "图片缺少替代文本", "en_title": "Images without alternative text",
+    "zh_why": "读屏用户听到的是文件名或什么都没有，图片承载的信息直接丢失。",
+    "en_why": "Screen readers announce the file name or nothing at all; the information carried by the image is lost.",
+    "zh_fix": "内容图写描述性 alt；纯装饰图写 alt=\"\"。在图片组件层统一约束，不要逐页修。",
+    "en_fix": "Add a descriptive alt for content images and alt=\"\" for decorative ones. Enforce it in the image component, not page by page.",
+    "hours": 1.0
+  },
+  "color-contrast": {
+    "wcag": "1.4.3", "level": "AA", "component": "Colour tokens",
+    "zh_title": "文字对比度不足", "en_title": "Text contrast below 4.5:1",
+    "zh_why": "低视力用户和户外手机用户读不清浅色文字，次要信息等于没写。",
+    "en_why": "Low-vision users and people on phones outdoors cannot read pale text; secondary content becomes invisible.",
+    "zh_fix": "改设计 token：正文 ≥4.5:1，大字 ≥3:1。改一处全局生效。",
+    "en_fix": "Fix the design token: ≥4.5:1 for body text, ≥3:1 for large text. One token change applies site-wide.",
+    "hours": 0.5
+  },
+  "link-name": {
+    "wcag": "2.4.4", "level": "A", "component": "Link / icon component",
+    "zh_title": "链接没有可读名称", "en_title": "Links without discernible text",
+    "zh_why": "键盘和读屏用户只听到“链接”，不知道会去哪里；图标链接尤其常见。",
+    "en_why": "Keyboard and screen-reader users hear only \"link\" with no destination; icon-only links are the usual culprit.",
+    "zh_fix": "用真实文本或 aria-label 说明去向；图标链接统一在组件层加名称。",
+    "en_fix": "Use real text or an aria-label describing the destination; add names at the icon-link component level.",
+    "hours": 1.0
+  },
+  "button-name": {
+    "wcag": "4.1.2", "level": "A", "component": "Button component",
+    "zh_title": "按钮没有可读名称", "en_title": "Buttons without discernible text",
+    "zh_why": "空按钮对读屏用户就是“按钮”两个字，无法判断点了会发生什么。",
+    "en_why": "An empty button is announced as just \"button\"; users cannot tell what it does.",
+    "zh_fix": "按钮内放文本，或加 aria-label；图标按钮同时给可见提示。",
+    "en_fix": "Put text inside the button or add an aria-label; icon buttons should also have a visible tooltip.",
+    "hours": 0.5
+  },
+  "label": {
+    "wcag": "4.1.2", "level": "A", "component": "Form field component",
+    "zh_title": "表单字段没有标签", "en_title": "Form fields without labels",
+    "zh_why": "占位符不等于标签，输入后消失；语音控制用户也无法按名称定位字段。",
+    "en_why": "A placeholder is not a label and disappears on input; voice-control users cannot target the field by name.",
+    "zh_fix": "加持久可见的 <label for>；占位符只做提示。",
+    "en_fix": "Add a persistent <label for>; keep the placeholder as a hint only.",
+    "hours": 0.75
+  },
+  "select-name": {
+    "wcag": "4.1.2", "level": "A", "component": "Form field component",
+    "zh_title": "下拉框没有可读名称", "en_title": "Select elements without accessible names",
+    "zh_why": "读屏只读“下拉框”，用户不知道要选什么，常见于询盘和服务选择。",
+    "en_why": "Screen readers announce only \"combobox\"; users do not know what to choose, common on inquiry forms.",
+    "zh_fix": "加 <label for> 或 aria-label，例如“服务类型”。",
+    "en_fix": "Add a <label for> or aria-label, e.g. \"Service type\".",
+    "hours": 0.5
+  },
+  "html-has-lang": {
+    "wcag": "3.1.1", "level": "A", "component": "Base layout",
+    "zh_title": "页面缺少语言声明", "en_title": "Missing lang attribute on the document",
+    "zh_why": "读屏可能用错发音引擎，整页朗读都变形。",
+    "en_why": "Screen readers may switch to the wrong pronunciation engine for the whole page.",
+    "zh_fix": "在基础模板写 <html lang=\"en\">；多语言站按页面设置。",
+    "en_fix": "Set <html lang=\"en\"> in the base layout; set per locale on multilingual sites.",
+    "hours": 0.25
+  },
+  "frame-title": {
+    "wcag": "4.1.2", "level": "A", "component": "Embed component",
+    "zh_title": "内嵌框架缺少标题", "en_title": "Frames without an accessible name",
+    "zh_why": "读屏用户不知道这个 iframe 里是什么，地图、视频、支付都受影响。",
+    "en_why": "Screen-reader users cannot tell what the iframe contains — maps, videos and payment widgets included.",
+    "zh_fix": "给 iframe 加 title，例如 title=\"门店地图\"。",
+    "en_fix": "Add a title to the iframe, e.g. title=\"Store map\".",
+    "hours": 0.25
+  },
+  "target-size": {
+    "wcag": "2.5.8", "level": "AA", "component": "Touch target",
+    "zh_title": "点击区域过小", "en_title": "Touch targets too small",
+    "zh_why": "手抖、运动障碍用户在手机上点不中，尤其 Cookie 按钮和关闭按钮。",
+    "en_why": "Users with tremors or motor impairments miss the target on mobile, especially cookie and close buttons.",
+    "zh_fix": "可点击区域至少 24×24 CSS px，最好 44×44。",
+    "en_fix": "Make the target at least 24×24 CSS px, ideally 44×44.",
+    "hours": 0.5
+  },
+  "aria-hidden-focus": {
+    "wcag": "4.1.2", "level": "A", "component": "Menu component",
+    "zh_title": "隐藏元素里仍有可聚焦内容", "en_title": "Focusable content inside aria-hidden elements",
+    "zh_why": "键盘 Tab 会进入看不见的菜单，焦点像“消失”了一样。",
+    "en_why": "Tab moves focus into an invisible menu; the focus indicator appears to vanish.",
+    "zh_fix": "隐藏时加 inert 或 display:none，打开时再恢复。",
+    "en_fix": "Use inert or display:none while hidden; restore when the menu opens.",
+    "hours": 0.5
+  },
+  "label-content-name-mismatch": {
+    "wcag": "2.5.3", "level": "A", "component": "Floating action button",
+    "zh_title": "可访问名称与可见文字不一致", "en_title": "Accessible name does not contain visible text",
+    "zh_why": "语音控制用户说可见文字时匹配不上，按钮点不动。",
+    "en_why": "Voice-control users say the visible label and the command does not match, so the button cannot be activated.",
+    "zh_fix": "让 aria-label 以可见文字开头，后接补充说明；不要把可见文字排除在名称之外。",
+    "en_fix": "Start the aria-label with the visible text, then add context; never omit the visible label from the name.",
+    "hours": 0.25
+  }
+}
