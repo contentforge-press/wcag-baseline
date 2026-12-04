@@ -1,0 +1,10 @@
+{
+  "agency": "Your Agency",
+  "client": "Client Name",
+  "site": "https://client.example",
+  "date": "2026-01-01",
+  "contact": "hello@youragency.com",
+  "prepared_by": "Your Agency Accessibility Team",
+  "next_review": "2027-01-01",
+  "known_limitations": "Third-party checkout and embedded widgets have not been fully tested; PDF documents may not be accessible."
+}

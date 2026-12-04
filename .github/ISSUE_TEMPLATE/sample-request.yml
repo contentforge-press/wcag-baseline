@@ -1,0 +1,55 @@
+name: Request a free sample report
+description: Get a free 3-page white-label baseline for one of your client sites.
+title: "[Sample] "
+labels: ["sample-request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This creates a **public** issue. Do not paste anything confidential.
+        A public URL is fine; we only need the page to scan.
+  - type: input
+    id: agency
+    attributes:
+      label: Agency name
+      placeholder: Acme Web Studio
+    validations:
+      required: true
+  - type: input
+    id: url
+    attributes:
+      label: Client site URL
+      placeholder: https://client.example
+    validations:
+      required: true
+  - type: dropdown
+    id: market
+    attributes:
+      label: Client market
+      options:
+        - United States (ADA)
+        - European Union (EAA)
+        - United Kingdom
+        - Canada / Australia
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      options:
+        - Shopify
+        - WordPress
+        - Webflow
+        - Custom / Next.js
+        - Other
+    validations:
+      required: false
+  - type: textarea
+    id: context
+    attributes:
+      label: What triggered the request?
+      placeholder: Client asked about EAA, received a demand letter, tender questionnaire...
+    validations:
+      required: false
