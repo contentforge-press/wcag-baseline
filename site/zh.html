@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WCAG Baseline 中文 — 白标无障碍合规报告，48 小时交付</title>
+<meta name="description" content="把一次网站扫描变成可交付、可署名、可收费的 WCAG 2.2 AA 无障碍报告。面向建站、SEO 与 Shopify 服务商，48 小时交付，支持白标与 EAA 声明模板。">
+<link rel="canonical" href="https://contentforge-press.github.io/wcag-baseline/zh.html">
+<style>
+  :root{--ink:#0b1220;--body:#334155;--muted:#5b6b7f;--line:#e2e8f0;--bg:#fff;--soft:#f8fafc;
+    --accent:#115e59;--accent-2:#0d9488;--radius:12px;--max:1080px}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--body);font-size:17px;line-height:1.75;
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
+    -webkit-font-smoothing:antialiased}
+  h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.01em;margin:0}
+  h1{font-size:clamp(1.9rem,4.2vw,3rem);font-weight:750}
+  h2{font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:700}
+  h3{font-size:1.05rem;font-weight:650}
+  p{margin:.7rem 0}
+  a{color:var(--accent);text-underline-offset:3px}
+  a:focus-visible,button:focus-visible{outline:3px solid #b45309;outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
+  .skip{position:absolute;left:-999px;top:0;background:#fff;padding:10px 14px;z-index:99}
+  .skip:focus{left:12px;top:12px;border:2px solid var(--ink)}
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:20px;height:64px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:750;color:var(--ink);text-decoration:none;flex:none}
+  .mark{width:24px;height:24px;border-radius:6px;background:var(--ink);position:relative;flex:none}
+  .mark::after{content:"";position:absolute;left:6px;top:6px;width:12px;height:12px;border-radius:3px;background:#5eead4}
+  .nav a.lnk{color:var(--body);text-decoration:none;font-size:.93rem;white-space:nowrap}
+  .nav a.lnk:hover{color:var(--ink)}
+  .nav .links{margin-left:auto;display:flex;gap:18px;overflow:auto}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:9px;font-weight:650;
+    font-size:.95rem;text-decoration:none;border:1px solid transparent}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#0b4f4a}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
+  .hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
+  .eyebrow{display:inline-flex;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.08em;
+    color:var(--accent);background:#ecfdf5;border:1px solid #ccfbf1;padding:6px 10px;border-radius:99px}
+  .hero p.lead{font-size:clamp(1.02rem,1.5vw,1.18rem);max-width:46rem;margin-top:1rem}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6rem}
+  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:40px}
+  .fact{background:#fff;padding:18px}
+  .fact b{display:block;font-size:1.35rem;color:var(--ink)}
+  .fact span{font-size:.85rem;color:var(--muted)}
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  .soft{background:var(--soft)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
+  .card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:20px}
+  .card p{font-size:.95rem}
+  .card .meta{font-size:.85rem;color:var(--muted)}
+  .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;
+    background:#ecfdf5;color:var(--accent);font-weight:750;font-size:.9rem;margin-right:8px}
+  .price .amount{font-size:1.9rem;font-weight:750;color:var(--ink);margin:.3rem 0 0}
+  .price .amount small{font-size:.85rem;font-weight:500;color:var(--muted)}
+  .price ul{padding-left:18px;margin:.6rem 0 0;font-size:.92rem}
+  .price li{margin:.3rem 0}
+  .featured{border:2px solid var(--accent)}
+  .tag{display:inline-block;font-size:.72rem;font-weight:700;color:#fff;background:var(--accent);
+    padding:2px 9px;border-radius:99px}
+  .note{font-size:.88rem;color:var(--muted)}
+  .sample{display:flex;flex-direction:column;gap:6px}
+  .sample a{font-weight:650}
+  footer{padding:48px 0 64px}
+  .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
+  .rule{height:1px;background:var(--line);margin:28px 0}
+  @media (max-width:760px){
+    .facts,.grid3,.grid2{grid-template-columns:1fr}
+    .nav .links{display:none}
+    .hero{padding:48px 0 40px}
+  }
+  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/wcag-baseline/"><span class="mark" aria-hidden="true"></span>WCAG Baseline</a>
+    <nav class="links" aria-label="页面导航">
+      <a class="lnk" href="#why">为什么</a>
+      <a class="lnk" href="#samples">样例</a>
+      <a class="lnk" href="#pricing">价格</a>
+      <a class="lnk" href="#limits">边界</a>
+    </nav>
+    <a class="btn btn-primary" href="mailto:opsdesk@agent.qq.com?subject=%E7%94%B3%E8%AF%B7%E4%B8%80%E4%BB%BD%E5%85%8D%E8%B4%B9%E6%A0%B7%E4%BE%8B">要一份免费样例</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">开源 · 可白标 · 48 小时交付</span>
+      <h1>客户要的不是扫描结果，<br>是能署你们名字的那份报告</h1>
+      <p class="lead">扫描器给你 JSON，客户要的是一份能发出去、能收费的文档。我们把一次网站扫描整理成 WCAG 2.2 AA 基线报告：问题证据、根因、修复方案、工时估算，加上 EAA 声明模板。署你们的名，不是我们的。</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:opsdesk@agent.qq.com?subject=%E7%94%B3%E8%AF%B7%E4%B8%80%E4%BB%BD%E5%85%8D%E8%B4%B9%E6%A0%B7%E4%BE%8B">要一份免费样例</a>
+        <a class="btn btn-ghost" href="#samples">先看三份样例</a>
+      </div>
+      <div class="facts">
+        <div class="fact"><b>48 小时</b><span>从确认站点到交付 PDF</span></div>
+        <div class="fact"><b>$299 起</b><span>25 页以内基线报告</span></div>
+        <div class="fact"><b>5 种语言</b><span>EAA 无障碍声明模板</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="why">
+    <div class="wrap">
+      <h2>差距不在扫描，在扫描之后</h2>
+      <p>自动工具能告诉你“哪里可能有错”，但客户拿到的应该是一句话能读懂的问题、可以转给开发的修法、以及能排期的工时。这三样，扫描器都不给。</p>
+      <div class="grid3">
+        <div class="card"><h3>证据</h3><p>每个问题带页面、元素、规则编号与复现步骤。不是一句“对比度不足”，而是“主 CTA 前景 #0d9488 配白底，2.13:1，需 ≥4.5:1”。</p></div>
+        <div class="card"><h3>根因</h3><p>按组件归并，同一个按钮在 12 个页面重复出现，只算一个问题、一次修复，不拿重复计数吓客户。</p></div>
+        <div class="card"><h3>修法与工时</h3><p>每条给修法方向与预估工时，方便你们直接排期报价，不用再找人二次翻译。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="samples" class="soft">
+    <div class="wrap">
+      <h2>三份真实样例</h2>
+      <p>都是公开站点，扫描后人工复核，已做匿名化处理。每份 5–7 页，就是客户最终拿到的样子。</p>
+      <div class="grid3">
+        <div class="card sample">
+          <h3>样例一 · 品牌官网</h3>
+          <p class="meta">6 页 / 19 处问题 / 主 CTA 对比度 2.13:1</p>
+          <a href="samples/sample-01.pdf">下载 PDF（约 476 KB）</a>
+        </div>
+        <div class="card sample">
+          <h3>样例二 · 出海建站服务商</h3>
+          <p class="meta">5 页 / 220 处 / 3 个 critical，含表单字段无名称</p>
+          <a href="samples/sample-02.pdf">下载 PDF（约 496 KB）</a>
+        </div>
+        <div class="card sample">
+          <h3>样例三 · 外贸独立站</h3>
+          <p class="meta">5 页 / 16 处 / 移动菜单键盘焦点陷阱</p>
+          <a href="samples/sample-03.pdf">下载 PDF（约 477 KB）</a>
+        </div>
+      </div>
+      <p class="note" style="margin-top:18px">也可以先看 <a href="sample-report.html">14 页完整演示报告（在线版）</a>，那是我们用一个 11 页演示站跑出来的全量结果。</p>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>价格</h2>
+      <p>按站点计价，不按问题条数加价。白标交付，报告里不出现我们的名字。</p>
+      <div class="grid3">
+        <div class="card price">
+          <h3>Baseline 25</h3>
+          <p class="amount">$299 <small>/ 站</small></p>
+          <ul>
+            <li>25 页以内</li>
+            <li>WCAG 2.2 AA 基线报告</li>
+            <li>问题清单 + 修法 + 工时</li>
+            <li>72 小时交付</li>
+          </ul>
+        </div>
+        <div class="card price featured">
+          <span class="tag">多数人选</span>
+          <h3 style="margin-top:8px">Baseline 50 + EAA</h3>
+          <p class="amount">$499 <small>/ 站</small></p>
+          <ul>
+            <li>50 页以内</li>
+            <li>在 Baseline 25 基础上</li>
+            <li>EAA 无障碍声明（5 语模板 + 填好版）</li>
+            <li>48 小时交付</li>
+          </ul>
+        </div>
+        <div class="card price">
+          <h3>加急与月报</h3>
+          <p class="amount">+$150 <small>加急</small></p>
+          <ul>
+            <li>24 小时交付，加 $150</li>
+            <li>月度复扫 $79 / 站 / 月</li>
+            <li>首单试做 $199</li>
+            <li>不满意，交付前可全额退</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process" class="soft">
+    <div class="wrap">
+      <h2>交付流程</h2>
+      <div class="grid2">
+        <div class="card"><h3><span class="num">1</span>确认范围</h3><p>你给站点地址和页数上限，我们确认哪些页面在范围内，不额外扩张。</p></div>
+        <div class="card"><h3><span class="num">2</span>扫描 + 人工复核</h3><p>自动规则跑一遍，再人工过关键路径：键盘、表单、弹层、对比度。自动规则覆盖不到的地方，报告里会写明。</p></div>
+        <div class="card"><h3><span class="num">3</span>出报告</h3><p>中文或英文，PDF + 可编辑的 Markdown。换成你们的 logo、配色、页脚，我们不出现。</p></div>
+        <div class="card"><h3><span class="num">4</span>答疑</h3><p>交付后 7 天内，客户对报告有疑问，我们只对你，不直接接触你的客户。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <div class="wrap">
+      <h2>边界，先说清楚</h2>
+      <p>自动规则大约覆盖 WCAG 2.2 AA 成功标准的 20–30%，其余靠人工判断。所以我们不说“通过扫描即合规”，也不承诺“完全合规”。报告是一份基线：告诉你们现在站在哪、下一步先修什么。</p>
+      <p>报告不构成法律意见。涉及诉讼、监管答复，请让客户的律师介入。</p>
+      <p class="note">这套工具本身是 MIT 开源的，代码在 <a href="https://github.com/contentforge-press/wcag-baseline">GitHub</a>，你可以自己跑。付钱买的是“有人替你在 48 小时内做完，并且能署你的名”。</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>
+          <strong style="color:var(--ink)">WCAG Baseline</strong>
+          <p class="note" style="margin-top:6px">白标无障碍合规报告 · 中文交付<br>业务邮箱：<a href="mailto:opsdesk@agent.qq.com">opsdesk@agent.qq.com</a></p>
+        </div>
+        <div class="note">
+          <a href="/wcag-baseline/">English site</a> · <a href="https://github.com/contentforge-press/wcag-baseline">GitHub</a>
+        </div>
+      </div>
+      <div class="rule"></div>
+      <p class="note">不打电话，不收预付款；确认范围后开工。报告中的站点数据来自公开页面，未登录、未提交任何表单。</p>
+    </div>
+  </footer>
+</main>
+</body>
+</html>
