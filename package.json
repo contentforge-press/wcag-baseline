@@ -1,0 +1,10 @@
+{
+  "name": "wcag-baseline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turn a website scan into a client-ready, white-label WCAG 2.2 AA baseline report.",
+  "license": "MIT",
+  "dependencies": {
+    "axe-core": "^4.14.1"
+  }
+}
