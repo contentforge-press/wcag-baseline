@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WCAG Baseline — white-label accessibility reports for agencies</title>
+<meta name="description" content="Turn a website scan into a client-ready, white-label WCAG 2.2 AA baseline report. Built for web, SEO and Shopify agencies. Open source, 48-hour done-for-you option.">
+<link rel="canonical" href="https://contentforge-press.github.io/wcag-baseline/">
+<style>
+  :root{
+    --ink:#0b1220; --body:#334155; --muted:#64748b; --line:#e2e8f0;
+    --bg:#ffffff; --soft:#f8fafc; --accent:#115e59; --accent-2:#0d9488;
+    --radius:12px; --max:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto} *{transition:none!important}}
+  body{margin:0;background:var(--bg);color:var(--body);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+    font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  h1,h2,h3{color:var(--ink);line-height:1.15;letter-spacing:-.02em;margin:0}
+  h1{font-size:clamp(2.1rem,4.6vw,3.5rem);font-weight:750}
+  h2{font-size:clamp(1.5rem,2.6vw,2.1rem);font-weight:700;margin-bottom:.5rem}
+  h3{font-size:1.05rem;font-weight:650}
+  p{margin:.6rem 0}
+  a{color:var(--accent);text-underline-offset:3px}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid #f59e0b;outline-offset:3px;border-radius:4px}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .skip{position:absolute;left:-999px;top:0;background:#fff;padding:10px 14px;z-index:99}
+  .skip:focus{left:12px;top:12px;border:2px solid var(--ink)}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);
+    backdrop-filter:saturate(180%) blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:28px;height:68px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:750;color:var(--ink);
+    text-decoration:none;letter-spacing:-.02em}
+  .mark{width:26px;height:26px;border-radius:7px;background:var(--ink);position:relative;flex:none}
+  .mark::after{content:"";position:absolute;left:7px;top:7px;width:12px;height:12px;
+    border-radius:3px;background:#5eead4}
+  .nav-links{display:flex;gap:22px;margin-left:auto}
+  .nav-links a{color:var(--body);text-decoration:none;font-size:.95rem}
+  .nav-links a:hover{color:var(--ink)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:9px;
+    font-weight:650;font-size:.95rem;text-decoration:none;border:1px solid transparent;cursor:pointer}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:#0b4f4a}
+  .btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
+  .btn-ghost:hover{border-color:#cbd5e1;background:var(--soft)}
+  .hero{padding:84px 0 56px;border-bottom:1px solid var(--line)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+    background:#ecfdf5;border:1px solid #ccfbf1;padding:6px 10px;border-radius:99px}
+  .hero p.lead{font-size:clamp(1.05rem,1.6vw,1.25rem);max-width:44rem;margin-top:1.1rem}
+  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.8rem}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin:44px 0 0}
+  .stat{background:#fff;padding:20px}
+  .stat b{display:block;font-size:1.5rem;color:var(--ink);letter-spacing:-.02em}
+  .stat span{font-size:.85rem;color:var(--muted)}
+  .src{font-size:.78rem;color:var(--muted);margin-top:10px}
+  section{padding:76px 0;border-bottom:1px solid var(--line)}
+  .soft{background:var(--soft)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:22px}
+  .card h3{margin-bottom:.3rem}
+  .card p{font-size:.95rem;color:var(--body)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:28px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:28px}
+  .item{display:flex;gap:14px;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:#fff}
+  .num{flex:none;width:30px;height:30px;border-radius:8px;background:#ecfdf5;color:var(--accent);
+    font-weight:750;font-size:.9rem;display:grid;place-items:center}
+  .price{display:flex;flex-direction:column}
+  .price .amount{font-size:2rem;font-weight:750;color:var(--ink);letter-spacing:-.03em;margin:.4rem 0 0}
+  .price .amount small{font-size:.9rem;font-weight:500;color:var(--muted)}
+  .price ul{padding-left:18px;margin:.8rem 0 0;font-size:.93rem}
+  .price li{margin:.35rem 0}
+  .tag{font-size:.75rem;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+  .featured{border:2px solid var(--accent);position:relative}
+  .featured .tag{position:absolute;top:-11px;left:18px;background:var(--accent);color:#fff;
+    padding:3px 9px;border-radius:99px;font-size:.68rem}
+  .doc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 24px;
+    box-shadow:0 18px 40px -24px rgba(15,23,42,.35);font-size:.86rem;color:var(--muted)}
+  .doc .bar{height:8px;border-radius:4px;background:#e2e8f0;margin:8px 0}
+  .doc .bar.w60{width:60%}.doc .bar.w80{width:80%}.doc .bar.w40{width:40%}
+  .doc table{width:100%;border-collapse:collapse;margin-top:12px;font-size:.8rem}
+  .doc th,.doc td{border:1px solid #eef2f7;padding:7px 8px;text-align:left}
+  .doc th{background:#f8fafc;color:#475569;font-weight:650}
+  details{border-bottom:1px solid var(--line);padding:16px 0}
+  details summary{cursor:pointer;font-weight:650;color:var(--ink);font-size:1rem}
+  details p{font-size:.95rem;margin:.6rem 0 0}
+  .cta{text-align:center;padding:84px 0}
+  footer{padding:36px 0;font-size:.85rem;color:var(--muted)}
+  .foot{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center}
+  @media (max-width:860px){
+    .nav-links{display:none}
+    .nav{gap:12px;height:62px}
+    .brand{white-space:nowrap;font-size:.95rem}
+    .nav > .btn{display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .two,.grid3,.grid2{grid-template-columns:1fr}
+    .hero{padding:56px 0 44px}
+    section{padding:56px 0}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span> WCAG Baseline</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#gap">Why</a>
+      <a href="#deliverables">What you get</a>
+      <a href="#sample">Sample</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="https://github.com/contentforge-press/wcag-baseline/issues/new?template=sample-request.yml">Get a free sample</a>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow">Open source · White-label · 48 hours</span>
+      <h1>Accessibility reports your agency can put its logo on — and bill for.</h1>
+      <p class="lead">Scanners give you JSON. Clients need a document. WCAG Baseline turns a website scan into a client-ready WCAG 2.2 AA report: evidence, root cause, remediation plan and an EAA statement — under your brand, not ours.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://github.com/contentforge-press/wcag-baseline/issues/new?template=sample-request.yml">Request a free 3-page sample</a>
+        <a class="btn btn-ghost" href="./sample-report.html">See a 14-page report</a>
+      </div>
+      <div class="stats" role="list">
+        <div class="stat" role="listitem"><b>3,117</b><span>US federal website accessibility lawsuits in 2025, +27% YoY</span></div>
+        <div class="stat" role="listitem"><b>$10k–$25k</b><span>Typical settlement, before defence costs</span></div>
+        <div class="stat" role="listitem"><b>€100k</b><span>Maximum administrative fine in Germany under the EAA</span></div>
+        <div class="stat" role="listitem"><b>20–30%</b><span>Of WCAG criteria covered by automated rules — stated in every report</span></div>
+      </div>
+      <p class="src">Sources: Seyfarth Shaw tracker via Inclusify; Taylor Wessing on the EAA/BFSG. Figures are cited in the report, not used as legal advice.</p>
+    </div>
+  </div>
+
+  <section id="gap">
+    <div class="wrap two">
+      <div>
+        <h2>The gap is not the scan. It is everything after the scan.</h2>
+        <p>axe-core, Lighthouse and WAVE are free. Every agency already has a scanner. What costs three developer hours per client is the part nobody sells as a tool:</p>
+        <ul>
+          <li>explaining each issue to a non-technical client;</li>
+          <li>deciding what to fix first, and why it matters;</li>
+          <li>turning 114 findings into five tickets;</li>
+          <li>producing a statement the client can publish;</li>
+          <li>doing it again next month for every site in the portfolio.</li>
+        </ul>
+        <p>That is language work. It is exactly what this pipeline automates — with evidence, not guesswork.</p>
+      </div>
+      <div class="doc" aria-label="Preview of a generated report">
+        <strong style="color:#0b1220;font-size:.95rem">Accessibility Baseline Report</strong>
+        <div class="bar w60"></div>
+        <div class="bar w80"></div>
+        <div class="bar w40"></div>
+        <table>
+          <tr><th>Item</th><th>Result</th></tr>
+          <tr><td>Pages scanned</td><td>11</td></tr>
+          <tr><td>Issue instances</td><td><strong>114</strong></td></tr>
+          <tr><td>Critical</td><td>42</td></tr>
+          <tr><td>Shared components</td><td>10</td></tr>
+          <tr><td>Estimated fix</td><td>6.0 hours</td></tr>
+        </table>
+        <div class="bar w80" style="margin-top:14px"></div>
+        <div class="bar w60"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deliverables" class="soft">
+    <div class="wrap">
+      <h2>What the client actually receives</h2>
+      <p>Eight deliverables, one PDF. Your logo, your colours, your contact details.</p>
+      <div class="grid2">
+        <div class="item"><span class="num">01</span><div><h3>Executive summary</h3><p>One page a business owner reads in 60 seconds: how many issues, where they concentrate, how many hours to fix.</p></div></div>
+        <div class="item"><span class="num">02</span><div><h3>Findings register</h3><p>Rule, WCAG criterion, level, CSS selector and DOM snippet for every instance. Developers can act without a meeting.</p></div></div>
+        <div class="item"><span class="num">03</span><div><h3>Root-cause view</h3><p>114 findings collapsed into 10 shared components — the section that turns a scan into a quote.</p></div></div>
+        <div class="item"><span class="num">04</span><div><h3>Remediation roadmap</h3><p>Now / Next / Then, with a re-scan verification step so the client can see the findings close.</p></div></div>
+        <div class="item"><span class="num">05</span><div><h3>EAA statement</h3><p>Draft accessibility statement in English, German, French, Italian or Spanish.</p></div></div>
+        <div class="item"><span class="num">06</span><div><h3>Screenshot evidence</h3><p>Viewport capture per page, so findings are traceable to a rendered state.</p></div></div>
+        <div class="item"><span class="num">07</span><div><h3>Coverage page</h3><p>Automated rules cover an estimated 20–30% of criteria. Every report says so, in writing.</p></div></div>
+        <div class="item"><span class="num">08</span><div><h3>Internal QA sheet</h3><p>Number reconciliation and a pre-delivery checklist. The report cannot ship with an overclaim.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sample">
+    <div class="wrap two">
+      <div>
+        <h2>See the actual output</h2>
+        <p>An 11-page scan of a demo store produced a <strong>14-page report</strong>: 114 findings, 11 rules, 10 components, 6.0 estimated hours, plus a 114-row findings register.</p>
+        <p>No email gate. Open the report and judge the document, not the pitch.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="./sample-report.html">Open the sample report</a>
+          <a class="btn btn-ghost" href="https://github.com/contentforge-press/wcag-baseline">View the source</a>
+        </div>
+      </div>
+      <div class="card">
+        <span class="tag">Who it is for</span>
+        <h3 style="margin-top:.5rem">Agencies already being asked the question</h3>
+        <p>Web studios, SEO agencies and Shopify partners with 5–50 people. Your client asks about EAA or ADA; you have no in-house accessibility tester; you need a document this week, not a certification project.</p>
+        <p style="margin-bottom:0"><strong>Your client stays yours.</strong> Your logo, your invoice, no contact with the end client.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="soft">
+    <div class="wrap">
+      <h2>Three ways to use it</h2>
+      <div class="grid3">
+        <div class="card"><h3>Run it yourself</h3><p>MIT licensed. Clone the repo, run one command, white-label the PDF. Free forever.</p></div>
+        <div class="card"><h3>We run it for you</h3><p>Send a URL, get the report in 48 hours under your brand. From $299.</p></div>
+        <div class="card"><h3>Monthly monitoring</h3><p>Re-scan every site in your portfolio, alert on regressions, send a branded monthly report.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Done-for-you pricing</h2>
+      <p>Fixed price, fixed turnaround. The client and the invoice stay with your agency.</p>
+      <div class="grid3">
+        <div class="card price">
+          <span class="tag">Pilot</span>
+          <div class="amount">$299 <small>/ site</small></div>
+          <ul><li>Up to 25 pages</li><li>48-hour delivery</li><li>White-label PDF + findings CSV</li><li>One free revision</li></ul>
+        </div>
+        <div class="card price featured">
+          <span class="tag">Most popular</span>
+          <div class="amount">$499 <small>/ site</small></div>
+          <ul><li>Up to 50 pages</li><li>48-hour delivery</li><li>EAA statement in 5 languages</li><li>Root-cause view + roadmap</li></ul>
+        </div>
+        <div class="card price">
+          <span class="tag">Monitoring</span>
+          <div class="amount">$79 <small>/ site / month</small></div>
+          <ul><li>Monthly re-scan</li><li>Change and regression alerts</li><li>Branded monthly report</li><li>Cancel any month</li></ul>
+        </div>
+      </div>
+      <p style="margin-top:22px"><a href="https://github.com/contentforge-press/wcag-baseline/issues/new?template=sample-request.yml">Request a free 3-page sample →</a></p>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2>Questions agencies ask</h2>
+      <details><summary>Is this a WCAG certification?</summary><p>No. It is an automated baseline with evidence. Certification requires a manual audit by a qualified auditor. The report says this on its coverage page.</p></details>
+      <details><summary>Does it cover the European Accessibility Act?</summary><p>It produces a baseline audit and an EAA-format accessibility statement. The statement must reflect the real state of the site; publish it only after critical findings are fixed.</p></details>
+      <details><summary>Does it work on Shopify?</summary><p>Yes for storefront pages. Shopify-controlled checkout is outside the scope, and the report states that explicitly rather than pretending otherwise.</p></details>
+      <details><summary>Why not just use axe DevTools or Lighthouse?</summary><p>Those give you data. This gives you the client document, the component-level root cause, the statement and the QA gate — the parts an agency actually bills for.</p></details>
+      <details><summary>Can I remove your branding?</summary><p>Yes. MIT license. Replace the name, logo and colours; the generated PDF carries your footer, not ours.</p></details>
+      <details><summary>What about manual testing?</summary><p>Automated rules cover an estimated 20–30% of success criteria. Keyboard, screen-reader and cognitive testing are a separate service; the report names that boundary.</p></details>
+    </div>
+  </section>
+
+  <div class="cta">
+    <div class="wrap">
+      <h2>Send one client URL. Get a sample in 48 hours.</h2>
+      <p>No call, no demo. A public issue with the URL is enough.</p>
+      <div class="actions" style="justify-content:center">
+        <a class="btn btn-primary" href="https://github.com/contentforge-press/wcag-baseline/issues/new?template=sample-request.yml">Request a free sample</a>
+        <a class="btn btn-ghost" href="https://github.com/contentforge-press/wcag-baseline">Star on GitHub</a>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>© 2026 WCAG Baseline · MIT licensed · Not legal advice, not a certification.</span>
+    <span><a href="https://github.com/contentforge-press/wcag-baseline">GitHub</a> · <a href="https://github.com/contentforge-press/wcag-baseline/blob/main/LICENSE">License</a></span>
+  </div>
+</footer>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "WCAG Baseline",
+  "serviceType": "White-label WCAG 2.2 AA accessibility baseline reports",
+  "description": "Turn a website scan into a client-ready, white-label WCAG 2.2 AA report for agencies. Open-source engine, 48-hour done-for-you delivery.",
+  "provider": {"@type": "Organization", "name": "WCAG Baseline"},
+  "areaServed": ["US", "EU", "GB", "CA", "AU"],
+  "offers": [
+    {"@type": "Offer", "name": "Baseline 25", "price": "299", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Baseline 50 + EAA", "price": "499", "priceCurrency": "USD"},
+    {"@type": "Offer", "name": "Monitoring", "price": "79", "priceCurrency": "USD"}
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Is this a WCAG certification?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an automated baseline with evidence. Certification requires a manual audit by a qualified auditor."}},
+    {"@type": "Question", "name": "Does it cover the European Accessibility Act?", "acceptedAnswer": {"@type": "Answer", "text": "It produces a baseline audit and an EAA-format accessibility statement. The statement must reflect the real state of the site."}},
+    {"@type": "Question", "name": "Does it work on Shopify?", "acceptedAnswer": {"@type": "Answer", "text": "Yes for storefront pages. Shopify-controlled checkout is outside the scope and stated as such."}},
+    {"@type": "Question", "name": "Can I remove your branding?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. MIT license. The generated PDF carries your footer, not ours."}}
+  ]
+}
+</script>
+</body>
+</html>
