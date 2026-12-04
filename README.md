@@ -23,7 +23,7 @@ Built for web, SEO and Shopify agencies that are being asked about **EAA / ADA**
 7. Coverage and limitations page (automated ≈ 20–30% of success criteria)
 8. Internal QA sheet (Chinese) with number reconciliation and a pre-delivery checklist
 
-See a real output: [`site/sample-report.html`](site/sample-report.html) — an 11-page scan produced a 14-page report. A print-ready PDF is available on request.
+See a real output: [sample report](https://contentforge-press.github.io/wcag-baseline/sample-report.html) — an 11-page scan produced a 14-page report. A print-ready PDF is available on request.
 
 ---
 
@@ -134,7 +134,7 @@ Those give you data. This gives you the client document, the component-level roo
 scripts/        scan, build, QA, PDF, statement
 data/           rules.json (WCAG mapping + fixes + effort)
 templates/      EAA statements (EN/DE/FR/IT/ES)
-examples/       sample report, meta template
+examples/       meta template, internal QA sheet
 site/           static landing page (GitHub Pages ready)
 ```
 
