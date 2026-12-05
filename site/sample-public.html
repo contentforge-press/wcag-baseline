@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>公开匿名样例·无障碍基线</title><style>
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: "Noto Sans CJK SC","Noto Sans SC",sans-serif; font-size: 10.5pt;
+       line-height: 1.65; color: #1a1a1a; margin: 0; }
+h1 { font-size: 20pt; margin: 0 0 4mm; letter-spacing: -0.2pt; }
+h2 { font-size: 13pt; margin: 7mm 0 2.5mm; padding-bottom: 1.5mm;
+     border-bottom: 1px solid #e5e5e5; break-after: avoid; page-break-after: avoid; }
+h3 { font-size: 11pt; margin: 5mm 0 2mm; break-after: avoid; page-break-after: avoid; }
+p { margin: 0 0 2.4mm; }
+ul, ol { margin: 0 0 2.6mm; padding-left: 5mm; }
+li { margin-bottom: 1mm; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; }
+th { background: #f4f4f5; text-align: left; font-weight: 600; }
+th, td { border: 1px solid #e4e4e7; padding: 2mm 2.4mm; vertical-align: top; }
+tr { break-inside: avoid; }
+code { background: #f4f4f5; padding: 0.5mm 1.2mm; border-radius: 2px;
+       font-family: "DejaVu Sans Mono", monospace; font-size: 9pt; }
+pre { background: #f7f7f8; border: 1px solid #ececee; border-radius: 3px;
+      padding: 3mm; overflow-wrap: anywhere; white-space: pre-wrap; }
+pre code { background: none; padding: 0; }
+blockquote { margin: 2mm 0 3mm; padding: 2.5mm 4mm; border-left: 2.5px solid #d4d4d8;
+             background: #fafafa; color: #3f3f46; }
+strong { font-weight: 650; }
+img { max-width: 100%; height: auto; border: 1px solid #ececee; margin: 2mm 0; }
+hr { border: 0; border-top: 1px solid #e5e5e5; margin: 5mm 0; }
+.foot { margin-top: 6mm; color: #a1a1aa; font-size: 8pt; }
+</style></head><body><h1>无障碍基线样例 · 演示品牌（匿名）</h1>
+<p><strong>说明</strong>：这是公开样例。品牌名、域名与客户名已匿名处理，数据来自一次真实扫描，未做美化。它不是正式审计，用来看交付物长什么样。</p>
+<p><strong>扫描日期</strong>：2026-12-04 ｜ <strong>引擎</strong>：axe-core（WCAG 2.2 AA）+ Chromium ｜ <strong>范围</strong>：6 页</p>
+<hr />
+<h2>一、结果</h2>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>扫描页面</td>
+<td>6</td>
+</tr>
+<tr>
+<td>问题实例</td>
+<td>19</td>
+</tr>
+<tr>
+<td>影响等级</td>
+<td>全部 serious（不阻断任务，但明显影响低视力用户）</td>
+</tr>
+<tr>
+<td>规则类型</td>
+<td>1 类：颜色对比度（1.4.3 AA）</td>
+</tr>
+<tr>
+<td>根因组件</td>
+<td>3 个设计 token</td>
+</tr>
+</tbody>
+</table>
+<p><strong>一句话</strong>：问题不在页面多，在三个颜色值。改三个值，19 处一起消失。</p>
+<hr />
+<h2>二、具体证据</h2>
+<h3>1. 主 CTA 按钮：白字 + 亮色底 = 2.13:1（要求 4.5:1）</h3>
+<pre><code class="language-html">&lt;a class=&quot;btn btn-accent&quot; href=&quot;/contact-us/&quot;&gt;添加客服微信 / 提交需求&lt;/a&gt;
+</code></pre>
+<p>出现在 <code>shopify-site</code>、<code>shopify-app</code>、<code>brand-business</code>、<code>shopify-ai-search</code>、<code>shopify-affiliate</code> 五个服务页。</p>
+<p><strong>为什么重要</strong>：这是该站点的转化按钮。低视力用户、户外手机用户看不清"提交需求"四个字，直接损失询盘。竞品不会告诉你这件事。</p>
+<h3>2. 新闻日期与域名标签：<code>#94a3b6</code> on <code>#fff</code> = 2.56:1</h3>
+<pre><code class="language-html">&lt;time datetime=&quot;2026-11-02...&quot;&gt;2026年11月2日&lt;/time&gt;
+&lt;span&gt;store.brand.example/&lt;/span&gt;
+</code></pre>
+<h3>3. 悬浮"咨询"按钮：白字 + 主色 = 2.38:1</h3>
+<pre><code class="language-html">&lt;div class=&quot;cw-btn&quot;&gt;&lt;span&gt;咨询&lt;/span&gt;&lt;/div&gt;
+</code></pre>
+<p>出现在所有 6 个页面。</p>
+<hr />
+<h2>三、根因与修法</h2>
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>影响实例</th>
+<th>修法</th>
+<th>工时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.btn-accent</code> 主按钮</td>
+<td>6</td>
+<td>底色加深或改深色文字，保证 ≥4.5:1</td>
+<td>10 分钟</td>
+</tr>
+<tr>
+<td>muted 灰（日期/域名）</td>
+<td>7</td>
+<td><code>#94a3b6</code> → <code>#6b7280</code> 级别</td>
+<td>10 分钟</td>
+</tr>
+<tr>
+<td><code>.cw-btn</code> 悬浮咨询</td>
+<td>6</td>
+<td>同上</td>
+<td>5 分钟</td>
+</tr>
+</tbody>
+</table>
+<p><strong>复扫验证</strong>：改完重跑同一套规则，这 19 处应归零。</p>
+<hr />
+<h2>四、这类问题对建站生意的意义</h2>
+<p>做跨境品牌建站的，客户多在欧美市场。欧盟 EAA 2025-06-28 已生效，美国 2025 年网站无障碍诉讼 3,117 起。客户做供应商尽调时，迟早会问："你们的站合规吗？"</p>
+<p>你现在有三个选择：</p>
+<ol>
+<li>自己买工具、自己写报告——占用设计师和前端的时间；</li>
+<li>让客户自己找审计公司——报价通常是五位数，客户觉得贵，这块收入也轮不到你；</li>
+<li>把报告换成你的 logo 交付——你出 ¥1,999，客户付 ¥6,000–12,000。</li>
+</ol>
+<p><strong>客户归你、发票归你、我们不联系你的客户。</strong></p>
+<hr />
+<h2>五、客户版英文样张（节选）</h2>
+<blockquote>
+<p><strong>Executive summary</strong> — 6 pages scanned, 19 issue instances, all traceable to three design tokens. Fixing the tokens closes 100% of findings.</p>
+<p><strong>Top finding</strong> — Primary CTA "Contact us" renders white on brand accent at <strong>2.13:1</strong>, below the 4.5:1 AA threshold. Low-vision users cannot read the label on the main conversion button.</p>
+<p><strong>Root cause</strong> — <code>--btn-accent</code>, <code>--text-muted</code>, <code>--btn-float</code> (3 tokens → 19 instances).</p>
+<p><strong>Scope</strong> — Automated baseline, WCAG 2.2 AA rules. Covers an estimated 20–30% of success criteria; not a conformance certification.</p>
+</blockquote>
+<hr />
+<h2>六、说明</h2>
+<p>本样例只展示交付结构，不构成对该站点的正式审计，也不代表任何真实客户的合规状态。需要针对具体站点的样例，可通过邮件索取。</p>
+<div class="foot">自动扫描基线 · WCAG 2.2 AA · 非合规认证 · 证据可复核</div>
+</body></html>
