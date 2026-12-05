@@ -99,4 +99,4 @@ Optional: brand colours/logo, delivery language, EAA statement language, deadlin
 
 ## Commercial delivery
 
-If the agency does not want to run the tooling, deliver done-for-you: from $299, 48 hours, white-label, client and invoice stay with the agency. See `README.md`.
+If the agency does not want to run the tooling, deliver done-for-you: from ¥1,499 (first order; standard ¥1,999), 48 hours, white-label, client and invoice stay with the agency. See `README.md`.

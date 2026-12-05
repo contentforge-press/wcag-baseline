@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<title>公开匿名样例·无障碍基线</title><style>
+<title>public-sample</title><style>
 @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
 * { box-sizing: border-box; }
 body { font-family: "Noto Sans CJK SC","Noto Sans SC",sans-serif; font-size: 10.5pt;
@@ -117,14 +117,14 @@ hr { border: 0; border-top: 1px solid #e5e5e5; margin: 5mm 0; }
 <ol>
 <li>自己买工具、自己写报告——占用设计师和前端的时间；</li>
 <li>让客户自己找审计公司——报价通常是五位数，客户觉得贵，这块收入也轮不到你；</li>
-<li>把报告换成你的 logo 交付——你出 ¥1,999，客户付 ¥6,000–12,000。</li>
+<li>把报告换成你的 logo 交付——标准价 ¥1,999，客户付 ¥6,000–12,000。</li>
 </ol>
 <p><strong>客户归你、发票归你、我们不联系你的客户。</strong></p>
 <hr />
 <h2>五、客户版英文样张（节选）</h2>
 <blockquote>
 <p><strong>Executive summary</strong> — 6 pages scanned, 19 issue instances, all traceable to three design tokens. Fixing the tokens closes 100% of findings.</p>
-<p><strong>Top finding</strong> — Primary CTA "Contact us" renders white on brand accent at <strong>2.13:1</strong>, below the 4.5:1 AA threshold. Low-vision users cannot read the label on the main conversion button.</p>
+<p><strong>Top finding</strong> — Primary CTA "添加客服微信 / 提交需求" (Add WeChat / Submit request) renders white on brand accent at <strong>2.13:1</strong>, below the 4.5:1 AA threshold. Low-vision users cannot read the label on the main conversion button.</p>
 <p><strong>Root cause</strong> — <code>--btn-accent</code>, <code>--text-muted</code>, <code>--btn-float</code> (3 tokens → 19 instances).</p>
 <p><strong>Scope</strong> — Automated baseline, WCAG 2.2 AA rules. Covers an estimated 20–30% of success criteria; not a conformance certification.</p>
 </blockquote>

@@ -99,13 +99,14 @@ MIT licensed. You can:
 - sell the report to your clients at your own price;
 - modify the templates, rules and report structure.
 
-If you would rather not run it yourself, we deliver done-for-you reports: **from $299, 48 hours, your logo, your client, your invoice.** Open an issue with the `sample request` template and we will send a free 3-page sample for one of your client sites.
+If you would rather not run it yourself, we deliver done-for-you reports: **from ¥1,499 (first order; standard ¥1,999), 48 hours, your logo, your client, your invoice.** Open an issue with the `sample request` template and we will send a 3-page sample for one of your client sites.
 
-| Tier | Scope | Turnaround | Partner price |
+| Tier | Scope | Turnaround | Partner price (CNY) |
 |---|---|---|---|
-| Baseline 25 | ≤25 pages | 48 h | $299 |
-| Baseline 50 + EAA | ≤50 pages + statement (5 languages) | 48 h | $499 |
-| Monitoring | Monthly re-scan + change alerts | monthly | $79/site |
+| First order | ≤25 pages | 48 h | ¥1,499 |
+| Baseline 25 | ≤25 pages | 48 h | ¥1,999 |
+| Baseline 50 + EAA | ≤50 pages + statement (5 languages) | 48 h | ¥3,499 |
+| Monitoring | Monthly re-scan + change alerts | monthly | ¥599/site |
 
 ---
 
