@@ -3,226 +3,307 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>WCAG Baseline 中文 — 白标无障碍合规报告，48 小时交付</title>
-<meta name="description" content="把一次网站扫描变成可交付、可署名、可收费的 WCAG 2.2 AA 无障碍报告。面向建站、SEO 与 Shopify 服务商，48 小时交付，支持白标与 EAA 声明模板。">
-<link rel="canonical" href="https://contentforge-press.github.io/wcag-baseline/zh.html">
+<title>WCAG Baseline — 白标无障碍合规报告，48 小时交付</title>
+<meta name="description" content="面向建站、SEO 与 Shopify 服务商的白标 WCAG 2.2 AA 无障碍报告。人民币计价，48 小时交付，支持 EAA 声明模板。">
+<link rel="preconnect" href="https://miaoda.feishu.cn">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
 <style>
-  :root{--ink:#0b1220;--body:#334155;--muted:#5b6b7f;--line:#e2e8f0;--bg:#fff;--soft:#f8fafc;
-    --accent:#115e59;--accent-2:#0d9488;--radius:12px;--max:1080px}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--body);font-size:17px;line-height:1.75;
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Segoe UI",sans-serif;
-    -webkit-font-smoothing:antialiased}
-  h1,h2,h3{color:var(--ink);line-height:1.25;letter-spacing:-.01em;margin:0}
-  h1{font-size:clamp(1.9rem,4.2vw,3rem);font-weight:750}
-  h2{font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:700}
-  h3{font-size:1.05rem;font-weight:650}
-  p{margin:.7rem 0}
-  a{color:var(--accent);text-underline-offset:3px}
-  a:focus-visible,button:focus-visible{outline:3px solid #b45309;outline-offset:3px;border-radius:4px}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 22px}
-  .skip{position:absolute;left:-999px;top:0;background:#fff;padding:10px 14px;z-index:99}
-  .skip:focus{left:12px;top:12px;border:2px solid var(--ink)}
-  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;gap:20px;height:64px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:750;color:var(--ink);text-decoration:none;flex:none}
-  .mark{width:24px;height:24px;border-radius:6px;background:var(--ink);position:relative;flex:none}
-  .mark::after{content:"";position:absolute;left:6px;top:6px;width:12px;height:12px;border-radius:3px;background:#5eead4}
-  .nav a.lnk{color:var(--body);text-decoration:none;font-size:.93rem;white-space:nowrap}
-  .nav a.lnk:hover{color:var(--ink)}
-  .nav .links{margin-left:auto;display:flex;gap:18px;overflow:auto}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:9px;font-weight:650;
-    font-size:.95rem;text-decoration:none;border:1px solid transparent}
-  .btn-primary{background:var(--accent);color:#fff}
-  .btn-primary:hover{background:#0b4f4a}
-  .btn-ghost{border-color:var(--line);color:var(--ink);background:#fff}
-  .hero{padding:72px 0 56px;border-bottom:1px solid var(--line)}
-  .eyebrow{display:inline-flex;gap:8px;font-size:.78rem;font-weight:700;letter-spacing:.08em;
-    color:var(--accent);background:#ecfdf5;border:1px solid #ccfbf1;padding:6px 10px;border-radius:99px}
-  .hero p.lead{font-size:clamp(1.02rem,1.5vw,1.18rem);max-width:46rem;margin-top:1rem}
-  .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:1.6rem}
-  .facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
-    border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:40px}
-  .fact{background:#fff;padding:18px}
-  .fact b{display:block;font-size:1.35rem;color:var(--ink)}
-  .fact span{font-size:.85rem;color:var(--muted)}
-  section{padding:64px 0;border-bottom:1px solid var(--line)}
-  .soft{background:var(--soft)}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:26px}
-  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:26px}
-  .card{border:1px solid var(--line);border-radius:var(--radius);background:#fff;padding:20px}
-  .card p{font-size:.95rem}
-  .card .meta{font-size:.85rem;color:var(--muted)}
-  .num{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;
-    background:#ecfdf5;color:var(--accent);font-weight:750;font-size:.9rem;margin-right:8px}
-  .price .amount{font-size:1.9rem;font-weight:750;color:var(--ink);margin:.3rem 0 0}
-  .price .amount small{font-size:.85rem;font-weight:500;color:var(--muted)}
-  .price ul{padding-left:18px;margin:.6rem 0 0;font-size:.92rem}
-  .price li{margin:.3rem 0}
-  .featured{border:2px solid var(--accent)}
-  .tag{display:inline-block;font-size:.72rem;font-weight:700;color:#fff;background:var(--accent);
-    padding:2px 9px;border-radius:99px}
-  .note{font-size:.88rem;color:var(--muted)}
-  .sample{display:flex;flex-direction:column;gap:6px}
-  .sample a{font-weight:650}
-  footer{padding:48px 0 64px}
-  .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-start}
-  .rule{height:1px;background:var(--line);margin:28px 0}
-  @media (max-width:760px){
-    .facts,.grid3,.grid2{grid-template-columns:1fr}
-    .nav .links{display:none}
-    .hero{padding:48px 0 40px}
-  }
-  @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+:root{--paper:#F6F3EC;--ink:#141816;--muted:#5D655F;--line:#D8D1C3;--green:#173D31;--green2:#235646;--rust:#8F3A22;--max:1200px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.72 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.serif,h1,h2,h3,.brand b{font-family:"Noto Serif SC","Songti SC",Georgia,serif}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:10px 14px;z-index:99}
+.skip:focus{left:16px;top:12px;border:2px solid var(--ink)}
+header{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;height:72px;gap:32px}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.brand b{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.brand span{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
+.nav nav{margin-left:auto;display:flex;gap:26px}
+.nav nav a{font-size:14px;text-decoration:none;color:var(--ink)}
+.nav nav a:hover{color:var(--rust)}
+.nav .mail{font-size:14px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;white-space:nowrap}
+.hero{padding:92px 0 64px;border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:72px;align-items:center}
+.kicker{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--rust);font-weight:700;display:flex;gap:12px;align-items:center}
+.kicker::before{content:"";width:28px;height:1px;background:var(--rust);display:inline-block}
+h1{font-size:clamp(2.5rem,4.7vw,4.4rem);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:22px 0 0}
+.lead{font-size:19px;line-height:1.75;color:#333B36;max-width:33em;margin:26px 0 0}
+.actions{display:flex;gap:24px;align-items:center;margin-top:36px;flex-wrap:wrap}
+.btn{display:inline-flex;padding:14px 22px;background:var(--green);color:#fff;text-decoration:none;font-size:15px;font-weight:500;border:1px solid var(--green);border-radius:2px}
+.btn:hover{background:var(--green2)}
+.link{font-size:15px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;color:var(--ink)}
+figure{margin:0}
+.cover{border:1px solid var(--line);background:#fff;padding:10px}
+.cover img{display:block;width:100%;height:auto}
+figcaption{font-size:12px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between;gap:12px}
+.stats{border-bottom:1px solid var(--line)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:26px 24px 24px 0;border-right:1px solid var(--line)}
+.stat:last-child{border-right:0}
+.stat b{display:block;font-family:"Noto Serif SC",serif;font-size:30px;font-weight:600;line-height:1.25}
+.stat span{font-size:12px;color:var(--muted);letter-spacing:.03em}
+section{padding:88px 0;border-bottom:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:112px 1fr;gap:24px;align-items:start;margin-bottom:38px}
+.sec-num{font-size:12px;color:var(--rust);letter-spacing:.12em;font-weight:700;padding-top:12px;white-space:nowrap}
+h2{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.22;font-weight:600;letter-spacing:-.01em;margin:0;max-width:23em}
+h3{font-size:19px;line-height:1.45;font-weight:600;margin:0 0 8px}
+.intro{font-size:17px;color:#3B433E;max-width:46em;margin:16px 0 0}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--line)}
+.col{padding:28px 30px 6px 0;border-right:1px solid var(--line)}
+.col:last-child{border-right:0;padding-right:0}
+.col .big{display:block;font-family:"Noto Serif SC",serif;font-size:28px;font-weight:600;line-height:1.2;margin-bottom:8px}
+.col p{font-size:15px;color:#4A524C;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.spread{border:1px solid var(--line);background:#fff;padding:8px}
+.spread img{display:block;width:100%;height:auto}
+.list{border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.list li b{font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:6px}
+th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--ink);font-weight:600}
+td{padding:18px 12px 18px 0;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+td.price{font-family:"Noto Serif SC",serif;font-size:23px;font-weight:600;white-space:nowrap}
+tr.hl td{background:rgba(23,61,49,.045)}
+.badge{font-size:10px;letter-spacing:.08em;color:#fff;background:var(--rust);padding:3px 7px;margin-left:8px;vertical-align:2px}
+.note{font-size:13px;color:var(--muted);line-height:1.75}
+.steps{border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:110px 1fr 240px;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.step b{font-size:12px;letter-spacing:.12em;color:var(--rust);font-weight:700}
+.step h3{margin:0;font-size:20px}
+.step p{margin:0;font-size:14px;color:#4A524C}
+.dark{background:var(--green);color:#F3EFE6;border-bottom:1px solid var(--green)}
+.dark h2{color:#F3EFE6}
+.dark .sec-num{color:#D9A56B}
+.dark p{color:#D8D3C6}
+.dark .big{font-family:"Noto Serif SC",serif;font-size:clamp(1.8rem,3vw,2.6rem);line-height:1.3;font-weight:600;color:#fff;max-width:24em;margin:0 0 20px}
+.dark a{color:#F3EFE6}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq summary{cursor:pointer;font-size:17px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--rust);font-size:20px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{font-size:15px;color:#4A524C;max-width:54em;margin:12px 0 0}
+footer{padding:56px 0 72px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px}
+.foot h4{font-family:"Noto Serif SC",serif;font-size:16px;margin:0 0 12px}
+.foot p{font-size:14px;color:var(--muted);margin:0 0 6px}
+.foot a{display:block;font-size:14px;text-decoration:none;color:var(--muted);margin:7px 0}
+.foot a:hover{color:var(--ink)}
+.legal{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media print{
+  @page{size:A4;margin:16mm}
+  body{background:#fff;font-size:10pt;line-height:1.55}
+  header{position:static;background:#fff}
+  .nav{height:auto;padding:0 0 10px;border-bottom:1px solid #999}
+  .nav nav,.nav .mail,.skip,.actions{display:none}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:18px 0 16px}
+  .hero-grid{display:block}
+  .cover{max-width:360px;margin-top:14px}
+  h1{font-size:26pt;margin-top:8px}
+  .lead{font-size:12pt;margin-top:10px}
+  .hero figure{display:none}
+  section{padding:12px 0}
+  h2{break-after:avoid}
+  tr{break-inside:avoid}
+  .sec-head{margin-bottom:12px;grid-template-columns:80px 1fr}
+  .sec-num{padding-top:6px}
+  h2{font-size:17pt}
+  .step{padding:8px 0}
+  .cols3{display:block}
+  .col{border:0;padding:4px 0}
+  .dark{background:#fff!important;color:#000!important;border-top:1px solid #999}
+  .dark h2,.dark .big,.dark p,.dark .sec-num{color:#000!important}
+  footer{padding:10px 0}
+  .foot{display:none}
+  .legal{border-top:1px solid #999;margin-top:8px}
+}
+
+@media(max-width:900px){
+.hero-grid,.split,.foot{grid-template-columns:1fr;gap:36px}
+.stats-grid{grid-template-columns:1fr 1fr}
+.stat:nth-child(2){border-right:0}
+.stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line)}
+.sec-head{grid-template-columns:1fr;gap:6px}
+.sec-num{padding-top:0}
+.cols3{grid-template-columns:1fr}
+.col{border-right:0;border-bottom:1px solid var(--line);padding:22px 0}
+.col:last-child{border-bottom:0}
+.step{grid-template-columns:1fr;gap:6px}
+.nav nav{display:none}
+.hero{padding:56px 0 40px}
+section{padding:60px 0}
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
+
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/wcag-baseline/"><span class="mark" aria-hidden="true"></span>WCAG Baseline</a>
-    <nav class="links" aria-label="页面导航">
-      <a class="lnk" href="#why">为什么</a>
-      <a class="lnk" href="#samples">样例</a>
-      <a class="lnk" href="#pricing">伙伴价</a>
-      <a class="lnk" href="partner.html">白标合作</a>
-      <a class="lnk" href="#limits">边界</a>
+    <a class="brand" href="zh.html"><b>WCAG Baseline</b><span>无障碍交付</span></a>
+    <nav aria-label="主导航">
+      <a href="#why">为什么</a>
+      <a href="#deliver">交付物</a>
+      <a href="#pricing">价格</a>
+      <a href="partner.html">伙伴计划</a>
+      <a href="#limits">边界</a>
     </nav>
-    <a class="btn btn-primary" href="mailto:opsdesk@agent.qq.com?subject=%E7%94%B3%E8%AF%B7%E4%B8%80%E4%BB%BD%E5%85%8D%E8%B4%B9%E6%A0%B7%E4%BE%8B">要一份免费样例</a>
+    <a class="mail" href="mailto:opsdesk@agent.qq.com?subject=%E7%B4%A2%E5%8F%96%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%A0%B7%E4%BE%8B">索取样例 →</a>
   </div>
 </header>
 
 <main id="main">
   <div class="hero">
-    <div class="wrap">
-      <span class="eyebrow">开源 · 可白标 · 48 小时交付</span>
-      <h1>客户要的不是扫描结果，<br>是能署你们名字的那份报告</h1>
-      <p class="lead">扫描器给你 JSON，客户要的是一份能发出去、能收费的文档。我们把一次网站扫描整理成 WCAG 2.2 AA 基线报告：问题证据、根因、修复方案、工时估算，加上 EAA 声明模板。署你们的名，不是我们的。</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="mailto:opsdesk@agent.qq.com?subject=%E7%94%B3%E8%AF%B7%E4%B8%80%E4%BB%BD%E5%85%8D%E8%B4%B9%E6%A0%B7%E4%BE%8B">要一份免费样例</a>
-        <a class="btn btn-ghost" href="#samples">先看三份样例</a>
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker">白标交付 · EAA / ADA</div>
+        <h1>一份能署你名字的<br>无障碍合规报告</h1>
+        <p class="lead">面向建站、SEO 与 Shopify 服务商。48 小时内交付 WCAG 2.2 AA 基线报告、修复清单与 EAA 声明模板。报告换成你的 logo，客户归你，我们不出现。</p>
+        <div class="actions">
+          <a class="btn" href="mailto:opsdesk@agent.qq.com?subject=%E7%B4%A2%E5%8F%96%E6%97%A0%E9%9A%9C%E7%A2%8D%E6%A0%B7%E4%BE%8B">索取样例</a>
+          <a class="link" href="#pricing">看价格与交付范围</a>
+        </div>
       </div>
-      <div class="facts">
-        <div class="fact"><b>48 小时</b><span>从确认站点到交付 PDF</span></div>
-        <div class="fact"><b>$299 起</b><span>25 页以内基线报告</span></div>
-        <div class="fact"><b>5 种语言</b><span>EAA 无障碍声明模板</span></div>
-      </div>
+      <figure>
+        <div class="cover"><img src="sample-cover.png" alt="无障碍基线报告封面：演示品牌，6 页扫描，19 处问题"></div>
+        <figcaption><span>真实扫描 · 报告第 1 页</span><span>6 页 / 19 处</span></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="wrap stats-grid">
+      <div class="stat"><b>¥1,999 起</b><span>25 页以内 · 采购价</span></div>
+      <div class="stat"><b>48 小时</b><span>确认范围到交付 PDF</span></div>
+      <div class="stat"><b>4 份</b><span>真实站点样例</span></div>
+      <div class="stat"><b>20–30%</b><span>自动规则覆盖，其余人工</span></div>
     </div>
   </div>
 
   <section id="why">
     <div class="wrap">
-      <h2>差距不在扫描，在扫描之后</h2>
-      <p>自动工具能告诉你“哪里可能有错”，但客户拿到的应该是一句话能读懂的问题、可以转给开发的修法、以及能排期的工时。这三样，扫描器都不给。</p>
-      <div class="grid3">
-        <div class="card"><h3>证据</h3><p>每个问题带页面、元素、规则编号与复现步骤。不是一句“对比度不足”，而是“主 CTA 前景 #0d9488 配白底，2.13:1，需 ≥4.5:1”。</p></div>
-        <div class="card"><h3>根因</h3><p>按组件归并，同一个按钮在 12 个页面重复出现，只算一个问题、一次修复，不拿重复计数吓客户。</p></div>
-        <div class="card"><h3>修法与工时</h3><p>每条给修法方向与预估工时，方便你们直接排期报价，不用再找人二次翻译。</p></div>
+      <div class="sec-head"><div class="sec-num">01 / 为什么现在</div><h2>合规问题，已经从法务转到交付</h2></div>
+      <p class="intro">客户开始把无障碍写进供应商尽调。做建站的，迟早会被问一句“你们的站合规吗”。发一张扫描截图过去，接不住这个问题；能接住的是一份有范围、有证据、有修法的报告。</p>
+      <div class="cols3" style="margin-top:40px">
+        <div class="col"><span class="big">2025-06-28</span><p>欧盟《欧洲无障碍法案》对相关产品与服务生效，进入欧盟市场的站点开始被要求提供无障碍声明。</p></div>
+        <div class="col"><span class="big">3,117 起</span><p>2025 年美国联邦网站无障碍诉讼数量。客户在采购、融资、上市尽调里都会碰到这一项。</p></div>
+        <div class="col"><span class="big">20–30%</span><p>自动规则能覆盖的 WCAG 条目比例。剩下的键盘、读屏、认知路径，靠人工。我们在报告里写清楚。</p></div>
       </div>
     </div>
   </section>
 
-  <section id="samples" class="soft">
+  <section id="deliver">
     <div class="wrap">
-      <h2>三份真实样例</h2>
-      <p>都是公开站点，扫描后人工复核，已做匿名化处理。每份 5–7 页，就是客户最终拿到的样子。</p>
-      <div class="grid3">
-        <div class="card sample">
-          <h3>样例一 · 品牌官网</h3>
-          <p class="meta">6 页 / 19 处问题 / 主 CTA 对比度 2.13:1</p>
-          <a href="sample-01.pdf">下载 PDF（约 476 KB）</a>
-        </div>
-        <div class="card sample">
-          <h3>样例二 · 出海建站服务商</h3>
-          <p class="meta">5 页 / 220 处 / 3 个 critical，含表单字段无名称</p>
-          <a href="sample-02.pdf">下载 PDF（约 496 KB）</a>
-        </div>
-        <div class="card sample">
-          <h3>样例三 · 外贸独立站</h3>
-          <p class="meta">5 页 / 16 处 / 移动菜单键盘焦点陷阱</p>
-          <a href="sample-03.pdf">下载 PDF（约 477 KB）</a>
+      <div class="sec-head"><div class="sec-num">02 / 交付物</div><h2>客户拿到的，是一份能进采购流程的文件</h2></div>
+      <div class="split">
+        <div class="spread"><img src="sample-spread.png" alt="报告内页：结果表与具体证据，含选择器、截图和修复建议"></div>
+        <div>
+          <ul class="list">
+            <li><b>01</b><span>封面、扫描范围与日期，写清哪些页面在范围内。</span></li>
+            <li><b>02</b><span>执行摘要：问题总数、影响等级、根因组件、预估工时。</span></li>
+            <li><b>03</b><span>按组件归并的证据：页面、元素、规则编号、DOM 片段、截图。</span></li>
+            <li><b>04</b><span>修复方案与工时，开发可以直接排期，不用二次翻译。</span></li>
+            <li><b>05</b><span>EAA 无障碍声明模板（五语），标准版含填好版。</span></li>
+            <li><b>06</b><span>覆盖声明与免责边界：自动扫描覆盖约 20–30%，不是认证。</span></li>
+          </ul>
         </div>
       </div>
-      <p class="note" style="margin-top:18px">也可以先看 <a href="sample-report.html">14 页完整演示报告（在线版）</a>，那是我们用一个 11 页演示站跑出来的全量结果。</p>
+      <table style="margin-top:48px">
+        <thead><tr><th>样例</th><th>范围</th><th>说明</th><th></th></tr></thead>
+        <tbody>
+          <tr><td>匿名样例</td><td>6 页 / 19 处</td><td>品牌与域名已匿名，结构完整</td><td><a href="sample-public.pdf">PDF</a></td></tr>
+          <tr><td>完整演示报告</td><td>11 页 / 114 处</td><td>14 页全量结果，含附录与术语表</td><td><a href="sample-report.html">在线版</a></td></tr>
+          <tr><td>定向样例</td><td>你的站点 5 页</td><td>用真实页面跑，邮件发送，不公开</td><td><a href="mailto:opsdesk@agent.qq.com?subject=%E7%B4%A2%E5%8F%96%E5%AE%9A%E5%90%91%E6%A0%B7%E4%BE%8B">索取</a></td></tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
   <section id="pricing">
     <div class="wrap">
-      <h2>伙伴价</h2>
-      <p>按站点计价，不按问题条数加价。白标交付，报告里不出现我们的名字。<strong>下面是采购价，对客户的报价由你定</strong>，通常 $800–1,500；差额就是你的毛利。</p>
-      <div class="grid3">
-        <div class="card price">
-          <h3>Baseline 25</h3>
-          <p class="amount">$299 <small>/ 站</small></p>
-          <ul>
-            <li>25 页以内</li>
-            <li>WCAG 2.2 AA 基线报告</li>
-            <li>问题清单 + 修法 + 工时</li>
-            <li>72 小时交付</li>
-          </ul>
-        </div>
-        <div class="card price featured">
-          <span class="tag">多数人选</span>
-          <h3 style="margin-top:8px">Baseline 50 + EAA</h3>
-          <p class="amount">$499 <small>/ 站</small></p>
-          <ul>
-            <li>50 页以内</li>
-            <li>在 Baseline 25 基础上</li>
-            <li>EAA 无障碍声明（5 语模板 + 填好版）</li>
-            <li>48 小时交付</li>
-          </ul>
-        </div>
-        <div class="card price">
-          <h3>加急与月报</h3>
-          <p class="amount">+$150 <small>加急</small></p>
-          <ul>
-            <li>24 小时交付，加 $150</li>
-            <li>月度复扫 $79 / 站 / 月</li>
-            <li>首单试做 $199</li>
-            <li>不满意，交付前可全额退</li>
-          </ul>
-        </div>
+      <div class="sec-head"><div class="sec-num">03 / 价格</div><h2>人民币结算，按站计价</h2></div>
+      <p class="intro">下面是你拿到的采购价。对终端客户的报价由你定，建议 ¥6,000–12,000；合同、发票、客户关系都归你。</p>
+      <table style="margin-top:32px">
+        <thead><tr><th>方案</th><th>范围</th><th>采购价</th><th>交付</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td>首单试做<span class="badge">新客</span></td><td>25 页以内，一份</td><td class="price">¥1,499</td><td>48 小时</td></tr>
+          <tr><td>基础版</td><td>25 页以内</td><td class="price">¥1,999</td><td>48 小时</td></tr>
+          <tr><td>标准版</td><td>50 页以内 + EAA 声明</td><td class="price">¥3,499</td><td>48 小时</td></tr>
+          <tr><td>加急</td><td>24 小时交付</td><td class="price">+¥900</td><td>—</td></tr>
+          <tr><td>月报</td><td>同一站点每月复扫</td><td class="price">¥599 / 月</td><td>每月 5 日前</td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:18px">发票：自然人代开劳务发票，不开专票，这一点先说清。交付前可全额退；交付后 7 天内只对你答疑，不接触你的客户。</p>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="wrap">
+      <div class="sec-head"><div class="sec-num">04 / 流程</div><h2>48 小时，四个节点</h2></div>
+      <div class="steps">
+        <div class="step"><b>节点 01</b><h3>确认范围</h3><p>你给站点地址与页数上限。我们确认哪些页面在范围内，不扩张、不加价。</p></div>
+        <div class="step"><b>节点 02</b><h3>扫描与人工复核</h3><p>自动规则跑一遍，再人工过键盘、表单、弹层与对比度。覆盖不到的地方写进报告。</p></div>
+        <div class="step"><b>节点 03</b><h3>出报告</h3><p>中文或英文，PDF + 可编辑 Markdown。换成你的 logo、配色、页脚，我们不出现。</p></div>
+        <div class="step"><b>节点 04</b><h3>答疑与复扫</h3><p>交付后 7 天内只对你答疑。30 天内同一站点复扫一次，¥399。</p></div>
       </div>
     </div>
   </section>
 
-  <section id="process" class="soft">
+  <section id="limits" class="dark">
     <div class="wrap">
-      <h2>交付流程</h2>
-      <div class="grid2">
-        <div class="card"><h3><span class="num">1</span>确认范围</h3><p>你给站点地址和页数上限，我们确认哪些页面在范围内，不额外扩张。</p></div>
-        <div class="card"><h3><span class="num">2</span>扫描 + 人工复核</h3><p>自动规则跑一遍，再人工过关键路径：键盘、表单、弹层、对比度。自动规则覆盖不到的地方，报告里会写明。</p></div>
-        <div class="card"><h3><span class="num">3</span>出报告</h3><p>中文或英文，PDF + 可编辑的 Markdown。换成你们的 logo、配色、页脚，我们不出现。</p></div>
-        <div class="card"><h3><span class="num">4</span>答疑</h3><p>交付后 7 天内，客户对报告有疑问，我们只对你，不直接接触你的客户。</p></div>
-      </div>
+      <div class="sec-head"><div class="sec-num">05 / 边界</div><h2>自动扫描不是合规认证</h2></div>
+      <p class="big">我们不承诺“完全合规”，也不卖一份看起来像证书的 PDF。</p>
+      <p style="max-width:46em">自动规则覆盖 WCAG 2.2 AA 成功标准约 20–30%，其余依赖人工判断。报告是一份基线：告诉客户现在站在哪、下一步先修什么、哪些没覆盖。它不构成法律意见；涉及诉讼或监管答复，请让客户的律师介入。</p>
+      <p style="max-width:46em;margin-top:18px">这套工具本身是 MIT 开源的，代码在 <a href="https://github.com/contentforge-press/wcag-baseline">GitHub</a>。你付钱买的是：有人替你在 48 小时内做完，并且能署你的名。</p>
     </div>
   </section>
 
-  <section id="limits">
+  <section id="faq" class="faq">
     <div class="wrap">
-      <h2>边界，先说清楚</h2>
-      <p>自动规则大约覆盖 WCAG 2.2 AA 成功标准的 20–30%，其余靠人工判断。所以我们不说“通过扫描即合规”，也不承诺“完全合规”。报告是一份基线：告诉你们现在站在哪、下一步先修什么。</p>
-      <p>报告不构成法律意见。涉及诉讼、监管答复，请让客户的律师介入。</p>
-      <p class="note">这套工具本身是 MIT 开源的，代码在 <a href="https://github.com/contentforge-press/wcag-baseline">GitHub</a>，你可以自己跑。付钱买的是“有人替你在 48 小时内做完，并且能署你的名”。</p>
+      <div class="sec-head"><div class="sec-num">06 / 常见问题</div><h2>合作前会问到的几件事</h2></div>
+      <details><summary>报告能直接给客户吗？</summary><p>能。交付的是 PDF + 可编辑 Markdown，换成你的 logo、配色和页脚即可。报告里不出现我们的名字，也不放我们的联系方式。</p></details>
+      <details><summary>客户问“这是认证吗”，怎么答？</summary><p>不是认证，是自动化基线报告。它按 WCAG 2.2 AA 规则扫描并人工复核，覆盖约 20–30% 的成功标准。需要认证或法律意见，走人工审计与律师。</p></details>
+      <details><summary>你们会联系我的客户吗？</summary><p>不会。合同、发票、沟通都由你签，我们只对你。报告页脚留的是你的联系方式。</p></details>
+      <details><summary>发票怎么开？</summary><p>自然人代开劳务发票，不开专票。如果客户必须专票，需要你这边开给客户，我们只对你开劳务发票。</p></details>
+      <details><summary>站点改版了怎么办？</summary><p>30 天内同一站点复扫一次 ¥399；超过 30 天按新单算。月报客户每月自动复扫，改版当月不额外收费。</p></details>
+      <details><summary>怎么开始？</summary><p>发邮件到 opsdesk@agent.qq.com，标题写“样例”，附站点地址和页数上限。24 小时内回，先给一份定向样例，再谈单。</p></details>
     </div>
   </section>
 
-  <footer>
-    <div class="wrap">
-      <div class="foot">
-        <div>
-          <strong style="color:var(--ink)">WCAG Baseline</strong>
-          <p class="note" style="margin-top:6px">白标无障碍合规报告 · 中文交付<br>业务邮箱：<a href="mailto:opsdesk@agent.qq.com">opsdesk@agent.qq.com</a></p>
-        </div>
-        <div class="note">
-          <a href="/wcag-baseline/">English site</a> · <a href="partner.html">白标伙伴计划</a> · <a href="https://github.com/contentforge-press/wcag-baseline">GitHub</a>
-        </div>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h4>WCAG Baseline</h4>
+        <p>白标无障碍合规报告。面向建站、SEO 与 Shopify 服务商。</p>
+        <p><a href="mailto:opsdesk@agent.qq.com" style="display:inline">opsdesk@agent.qq.com</a></p>
       </div>
-      <div class="rule"></div>
-      <p class="note">不打电话，不收预付款；确认范围后开工。报告中的站点数据来自公开页面，未登录、未提交任何表单。</p>
+      <div>
+        <h4>资料</h4>
+        <a href="sample-public.pdf">匿名样例（PDF）</a>
+        <a href="sample-report.html">完整演示报告</a>
+        <a href="partner.html">白标伙伴计划</a>
+      </div>
+      <div>
+        <h4>其他</h4>
+        <a href="index.html">English</a>
+        <a href="https://github.com/contentforge-press/wcag-baseline">GitHub（MIT）</a>
+        <a href="#limits">能力边界</a>
+      </div>
     </div>
-  </footer>
+    <div class="legal">
+      <span>© 2026 WCAG Baseline · 独立无障碍交付</span>
+      <span>只抓公开页面，未登录、未提交表单 · 不打电话</span>
+    </div>
+  </div>
+</footer>
 </main>
 </body>
 </html>
