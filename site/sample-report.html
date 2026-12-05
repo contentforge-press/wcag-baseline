@@ -57,6 +57,7 @@ footer .bar{padding:20px 24px}
 <strong>Standard:</strong> WCAG 2.2 Level AA (automated rules)</p>
 <blockquote>
 <p>White-label document. Replace the agency name, logo and colours before delivery. This is an automated baseline, not a conformance certification.</p>
+<p><em>Demo domain: <code>demo-store.example</code> is a reserved example domain, used only to show evidence formatting.</em></p>
 </blockquote>
 <hr/>
 <h2>1. Executive summary</h2>
@@ -258,11 +259,11 @@ footer .bar{padding:20px 24px}
 <p><strong><code>color-contrast</code> · WCAG 1.4.3 AA · 30 instances</strong></p>
 <p>Text contrast below 4.5:1. Low-vision users and people on phones outdoors cannot read pale text; secondary content becomes invisible.</p>
 <p><strong>Evidence</strong></p>
-<p><code>http://127.0.0.1:8812/index.html</code></p>
+<p><code>https://demo-store.example/index.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;p class="muted"&gt;Single origin beans from small farms, roasted every Tuesday.&lt;/p&gt;
 </code></pre>
 <p>Selector: <code>body &gt; .muted</code></p>
-<p><code>http://127.0.0.1:8812/shop.html</code></p>
+<p><code>https://demo-store.example/shop.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;p class="muted"&gt;Washed · 250g&lt;/p&gt;
 </code></pre>
 <p>Selector: <code>.card:nth-child(1) &gt; p</code></p>
@@ -271,11 +272,11 @@ footer .bar{padding:20px 24px}
 <p><strong><code>image-alt</code> · WCAG 1.1.1 A · 28 instances</strong></p>
 <p>Images without alternative text. Screen readers announce the file name or nothing at all; the information carried by the image is lost.</p>
 <p><strong>Evidence</strong></p>
-<p><code>http://127.0.0.1:8812/index.html</code></p>
+<p><code>https://demo-store.example/index.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;img src="logo.png" width="120"&gt;
 </code></pre>
 <p>Selector: <code>img[src$="logo.png"]</code></p>
-<p><code>http://127.0.0.1:8812/shop.html</code></p>
+<p><code>https://demo-store.example/shop.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;img src="logo.png" width="120"&gt;
 </code></pre>
 <p>Selector: <code>img[src$="logo.png"]</code></p>
@@ -284,11 +285,11 @@ footer .bar{padding:20px 24px}
 <p><strong><code>link-name</code> · WCAG 2.4.4 A · 19 instances</strong></p>
 <p>Links without discernible text. Keyboard and screen-reader users hear only "link" with no destination; icon-only links are the usual culprit.</p>
 <p><strong>Evidence</strong></p>
-<p><code>http://127.0.0.1:8812/index.html</code></p>
+<p><code>https://demo-store.example/index.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;a href="index.html"&gt;&lt;img src="logo.png" width="120"&gt;&lt;/a&gt;
 </code></pre>
 <p>Selector: <code>header &gt; a[href="index.html"]</code></p>
-<p><code>http://127.0.0.1:8812/shop.html</code></p>
+<p><code>https://demo-store.example/shop.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;a href="index.html"&gt;&lt;img src="logo.png" width="120"&gt;&lt;/a&gt;
 </code></pre>
 <p>Selector: <code>header &gt; a[href="index.html"]</code></p>
@@ -297,11 +298,11 @@ footer .bar{padding:20px 24px}
 <p><strong><code>html-has-lang</code> · WCAG 3.1.1 A · 9 instances</strong></p>
 <p>Missing lang attribute on the document. Screen readers may switch to the wrong pronunciation engine for the whole page.</p>
 <p><strong>Evidence</strong></p>
-<p><code>http://127.0.0.1:8812/index.html</code></p>
+<p><code>https://demo-store.example/index.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;html&gt;
 </code></pre>
 <p>Selector: <code>html</code></p>
-<p><code>http://127.0.0.1:8812/shop.html</code></p>
+<p><code>https://demo-store.example/shop.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;html&gt;
 </code></pre>
 <p>Selector: <code>html</code></p>
@@ -310,11 +311,11 @@ footer .bar{padding:20px 24px}
 <p><strong><code>select-name</code> · WCAG 4.1.2 A · 6 instances</strong></p>
 <p>Select elements without accessible names. Screen readers announce only "combobox"; users do not know what to choose, common on inquiry forms.</p>
 <p><strong>Evidence</strong></p>
-<p><code>http://127.0.0.1:8812/product1.html</code></p>
+<p><code>https://demo-store.example/product1.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;select&gt;&lt;option&gt;250g&lt;/option&gt;&lt;option&gt;1kg&lt;/option&gt;&lt;/select&gt;
 </code></pre>
 <p>Selector: <code>select</code></p>
-<p><code>http://127.0.0.1:8812/product2.html</code></p>
+<p><code>https://demo-store.example/product2.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;select&gt;&lt;option&gt;250g&lt;/option&gt;&lt;option&gt;1kg&lt;/option&gt;&lt;/select&gt;
 </code></pre>
 <p>Selector: <code>select</code></p>
@@ -322,7 +323,7 @@ footer .bar{padding:20px 24px}
 <p><strong><code>label</code> · WCAG 4.1.2 A · 2 instances</strong></p>
 <p>Form fields without labels. A placeholder is not a label and disappears on input; voice-control users cannot target the field by name.</p>
 <p><strong>Evidence</strong></p>
-<p><code>http://127.0.0.1:8812/contact.html</code></p>
+<p><code>https://demo-store.example/contact.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;input type="email" name="email"&gt;
 </code></pre>
 <p>Selector: <code>input</code></p>
@@ -331,11 +332,11 @@ footer .bar{padding:20px 24px}
 <p><strong><code>button-name</code> · WCAG 4.1.2 A · 6 instances</strong></p>
 <p>Buttons without discernible text. An empty button is announced as just "button"; users cannot tell what it does.</p>
 <p><strong>Evidence</strong></p>
-<p><code>http://127.0.0.1:8812/product1.html</code></p>
+<p><code>https://demo-store.example/product1.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;button type="submit"&gt;&lt;/button&gt;
 </code></pre>
 <p>Selector: <code>button</code></p>
-<p><code>http://127.0.0.1:8812/product2.html</code></p>
+<p><code>https://demo-store.example/product2.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;button type="submit"&gt;&lt;/button&gt;
 </code></pre>
 <p>Selector: <code>button</code></p>
@@ -344,11 +345,11 @@ footer .bar{padding:20px 24px}
 <p><strong><code>frame-title</code> · WCAG 4.1.2 A · 6 instances</strong></p>
 <p>Frames without an accessible name. Screen-reader users cannot tell what the iframe contains — maps, videos and payment widgets included.</p>
 <p><strong>Evidence</strong></p>
-<p><code>http://127.0.0.1:8812/product1.html</code></p>
+<p><code>https://demo-store.example/product1.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;iframe src="map.html" width="300" height="200"&gt;&lt;/iframe&gt;
 </code></pre>
 <p>Selector: <code>iframe</code></p>
-<p><code>http://127.0.0.1:8812/product2.html</code></p>
+<p><code>https://demo-store.example/product2.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;iframe src="map.html" width="300" height="200"&gt;&lt;/iframe&gt;
 </code></pre>
 <p>Selector: <code>iframe</code></p>
@@ -357,11 +358,11 @@ footer .bar{padding:20px 24px}
 <p><strong><code>target-size</code> · WCAG 2.5.8 AA · 6 instances</strong></p>
 <p>Touch targets too small. Users with tremors or motor impairments miss the target on mobile, especially cookie and close buttons.</p>
 <p><strong>Evidence</strong></p>
-<p><code>http://127.0.0.1:8812/product1.html</code></p>
+<p><code>https://demo-store.example/product1.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;button type="submit"&gt;&lt;/button&gt;
 </code></pre>
 <p>Selector: <code>button</code></p>
-<p><code>http://127.0.0.1:8812/product2.html</code></p>
+<p><code>https://demo-store.example/product2.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;button type="submit"&gt;&lt;/button&gt;
 </code></pre>
 <p>Selector: <code>button</code></p>
@@ -370,7 +371,7 @@ footer .bar{padding:20px 24px}
 <p><strong><code>aria-hidden-focus</code> · WCAG 4.1.2 A · 1 instance</strong></p>
 <p>Focusable content inside aria-hidden elements. Tab moves focus into an invisible menu; the focus indicator appears to vanish.</p>
 <p><strong>Evidence</strong></p>
-<p><code>http://127.0.0.1:8812/contact.html</code></p>
+<p><code>https://demo-store.example/contact.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;div id="mobile-menu" aria-hidden="true"&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;a href="shop.html"&gt;Shop&lt;/a&gt;&lt;/div&gt;
 </code></pre>
 <p>Selector: <code>#mobile-menu</code></p>
@@ -379,7 +380,7 @@ footer .bar{padding:20px 24px}
 <p><strong><code>label-content-name-mismatch</code> · WCAG 2.5.3 A · 1 instance</strong></p>
 <p>Accessible name does not contain visible text. Voice-control users say the visible label and the command does not match, so the button cannot be activated.</p>
 <p><strong>Evidence</strong></p>
-<p><code>http://127.0.0.1:8812/privacy.html</code></p>
+<p><code>https://demo-store.example/privacy.html</code></p>
 <pre tabindex="0"><code class="language-html">&lt;a class="fab" href="shop.html" aria-label="Browse the full coffee catalogue"&gt;Shop&lt;/a&gt;
 </code></pre>
 <p>Selector: <code>.fab</code></p>
@@ -470,7 +471,7 @@ footer .bar{padding:20px 24px}
 <p>This report is an automated baseline produced with axe-core. It identifies rule-detectable barriers and does not certify WCAG conformance. Automated testing covers an estimated 20–30% of success criteria by count; it does not replace manual keyboard, screen-reader or cognitive testing. Legal advice is not included. Re-scan cadence: monthly, or after any theme, app or template change.</p>
 <h3>Manual observations (not rule violations)</h3>
 <ul>
-<li>No <code>&lt;h1&gt;</code> on http://127.0.0.1:8812/index.html</li>
+<li>No <code>&lt;h1&gt;</code> on https://demo-store.example/index.html</li>
 </ul>
 <hr/>
 <h2>Appendix A — Page-by-page matrix</h2>
@@ -484,57 +485,57 @@ footer .bar{padding:20px 24px}
 </thead>
 <tbody role="rowgroup">
 <tr role="row">
-<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/index.html</code></td>
+<td data-label="Page" role="cell"><code>https://demo-store.example/index.html</code></td>
 <td data-label="Rules" role="cell">4</td>
 <td data-label="Instances" role="cell">13</td>
 </tr>
 <tr role="row">
-<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/shop.html</code></td>
+<td data-label="Page" role="cell"><code>https://demo-store.example/shop.html</code></td>
 <td data-label="Rules" role="cell">4</td>
 <td data-label="Instances" role="cell">22</td>
 </tr>
 <tr role="row">
-<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/about.html</code></td>
+<td data-label="Page" role="cell"><code>https://demo-store.example/about.html</code></td>
 <td data-label="Rules" role="cell">4</td>
 <td data-label="Instances" role="cell">7</td>
 </tr>
 <tr role="row">
-<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/contact.html</code></td>
+<td data-label="Page" role="cell"><code>https://demo-store.example/contact.html</code></td>
 <td data-label="Rules" role="cell">5</td>
 <td data-label="Instances" role="cell">7</td>
 </tr>
 <tr role="row">
-<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/privacy.html</code></td>
+<td data-label="Page" role="cell"><code>https://demo-store.example/privacy.html</code></td>
 <td data-label="Rules" role="cell">4</td>
 <td data-label="Instances" role="cell">5</td>
 </tr>
 <tr role="row">
-<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/product1.html</code></td>
+<td data-label="Page" role="cell"><code>https://demo-store.example/product1.html</code></td>
 <td data-label="Rules" role="cell">8</td>
 <td data-label="Instances" role="cell">10</td>
 </tr>
 <tr role="row">
-<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/product2.html</code></td>
+<td data-label="Page" role="cell"><code>https://demo-store.example/product2.html</code></td>
 <td data-label="Rules" role="cell">8</td>
 <td data-label="Instances" role="cell">10</td>
 </tr>
 <tr role="row">
-<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/product3.html</code></td>
+<td data-label="Page" role="cell"><code>https://demo-store.example/product3.html</code></td>
 <td data-label="Rules" role="cell">8</td>
 <td data-label="Instances" role="cell">10</td>
 </tr>
 <tr role="row">
-<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/product4.html</code></td>
+<td data-label="Page" role="cell"><code>https://demo-store.example/product4.html</code></td>
 <td data-label="Rules" role="cell">8</td>
 <td data-label="Instances" role="cell">10</td>
 </tr>
 <tr role="row">
-<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/product5.html</code></td>
+<td data-label="Page" role="cell"><code>https://demo-store.example/product5.html</code></td>
 <td data-label="Rules" role="cell">8</td>
 <td data-label="Instances" role="cell">10</td>
 </tr>
 <tr role="row">
-<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/product6.html</code></td>
+<td data-label="Page" role="cell"><code>https://demo-store.example/product6.html</code></td>
 <td data-label="Rules" role="cell">8</td>
 <td data-label="Instances" role="cell">10</td>
 </tr>
