@@ -7,7 +7,9 @@
 <title>WCAG Baseline | White-label accessibility reports in 48 hours</title>
 <meta content="White-label WCAG 2.2 AA baseline reports for web studios and agencies. CNY pricing, 48-hour turnaround, EAA statement templates." name="description"/>
 <link href="https://contentforge-press.github.io/wcag-baseline/" rel="canonical"/>
+<link href="https://contentforge-press.github.io/wcag-baseline/" hreflang="en" rel="alternate"/>
 <link href="https://contentforge-press.github.io/wcag-baseline/zh.html" hreflang="zh-CN" rel="alternate"/>
+<link href="https://contentforge-press.github.io/wcag-baseline/" hreflang="x-default" rel="alternate"/>
 <meta content="#173D31" name="theme-color"/>
 <meta content="website" property="og:type"/>
 <meta content="WCAG Baseline" property="og:site_name"/>
@@ -18,10 +20,12 @@
 <meta content="https://contentforge-press.github.io/wcag-baseline/og-en.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
+<meta content="WCAG Baseline | White-label accessibility reports in 48 hours" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="WCAG Baseline | White-label accessibility reports in 48 hours" name="twitter:title"/>
 <meta content="White-label WCAG 2.2 AA baseline reports for web studios and agencies. CNY pricing, 48-hour turnaround, EAA statement templates." name="twitter:description"/>
 <meta content="https://contentforge-press.github.io/wcag-baseline/og-en.png" name="twitter:image"/>
+<meta content="WCAG Baseline | White-label accessibility reports in 48 hours" name="twitter:image:alt"/>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="fonts/noto-sans-sc-400.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="fonts/noto-serif-sc-600.woff2" rel="preload" type="font/woff2"/>
@@ -34,6 +38,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.72 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.026;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 .serif,h1,h2,h3,.brand b{font-family:"Noto Serif SC","Songti SC",Georgia,serif}
 ::selection{background:#173D31;color:#F6F3EC}
 img{max-width:100%;height:auto}
@@ -45,7 +50,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .skip:focus{left:16px;top:12px;border:2px solid var(--ink)}
 header{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;height:72px;gap:32px}
-.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
+.brand .mark{width:28px;height:28px;background:var(--green);color:var(--paper);display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;line-height:1;flex:none}
 .brand b{font-size:21px;font-weight:700;letter-spacing:-.01em}
 .brand span{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
 .nav nav{margin-left:auto;display:flex;gap:26px}
@@ -63,7 +69,11 @@ h1{font-size:clamp(2.5rem,4.7vw,4.4rem);line-height:1.08;font-weight:700;letter-
 .btn:hover{background:var(--green2)}
 .link{font-size:15px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;color:var(--ink)}
 figure{margin:0}
-.cover{border:1px solid var(--line);background:#fff;padding:10px}
+.standards{display:flex;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:52px;padding-top:14px;gap:0}
+.standards b{font-size:10px;letter-spacing:.18em;color:var(--rust);text-transform:uppercase;font-weight:700;padding-right:18px;margin-right:18px;border-right:1px solid var(--line)}
+.standards span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-right:18px;margin-right:18px;border-right:1px solid var(--line);white-space:nowrap}
+.standards span:last-child{border-right:0;margin-right:0;padding-right:0}
+.cover{border:1px solid var(--line);background:#fff;padding:10px;box-shadow:0 30px 60px -48px rgba(20,24,22,.45)}
 .cover img{display:block;width:100%;height:auto}
 figcaption{font-size:12px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between;gap:12px}
 .stats{border-bottom:1px solid var(--line)}
@@ -83,8 +93,13 @@ h3{font-size:19px;line-height:1.45;font-weight:600;margin:0 0 8px}
 .col:last-child{border-right:0;padding-right:0}
 .col .big{display:block;font-family:"Noto Serif SC",serif;font-size:28px;font-weight:600;line-height:1.2;margin-bottom:8px}
 .col p{font-size:15px;color:#4A524C;margin:0}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.spread{border:1px solid var(--line);background:#fff;padding:8px}
+.dossier{margin-top:34px;border-top:1px solid var(--ink)}
+.dossier-row{display:grid;grid-template-columns:250px 1fr;gap:48px;padding:24px 0 26px;border-bottom:1px solid var(--line);align-items:baseline}
+.dossier-row .dlabel{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.dossier-row b{display:block;font-family:"Noto Serif SC",serif;font-size:34px;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.dossier-row p{margin:0;font-size:15px;color:#4A524C;max-width:44em}
+.split{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+.spread{border:1px solid var(--line);background:#fff;padding:8px;box-shadow:0 34px 70px -54px rgba(20,24,22,.45)}
 .spread img{display:block;width:100%;height:auto}
 .list{border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
 .list li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -104,6 +119,12 @@ tr.hl td{background:rgba(23,61,49,.045)}
 .step b{font-size:12px;letter-spacing:.12em;color:var(--rust);font-weight:700}
 .step h3{margin:0;font-size:20px}
 .step p{margin:0;font-size:14px;color:#4A524C}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:6px}
+.pstep{padding:22px 26px 8px 0;border-right:1px solid var(--line)}
+.pstep:last-child{border-right:0;padding-right:0}
+.pstep b{display:block;font-family:"Noto Serif SC",serif;font-size:38px;font-weight:600;line-height:1;color:var(--rust);letter-spacing:-.02em}
+.pstep h3{font-size:18px;margin:18px 0 8px}
+.pstep p{margin:0;font-size:14px;line-height:1.7;color:#4A524C;max-width:22em}
 .dark{background:var(--green);color:#F3EFE6;border-bottom:1px solid var(--green)}
 .dark h2{color:#F3EFE6}
 .dark .sec-num{color:#D9A56B}
@@ -124,6 +145,7 @@ footer{padding:56px 0 72px}
 .foot a:hover{color:var(--ink)}
 .legal{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .print-only{display:none}
+.print-quote{display:none}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:900px){
@@ -136,6 +158,11 @@ footer{padding:56px 0 72px}
 .cols3{grid-template-columns:1fr}
 .col{border-right:0;border-bottom:1px solid var(--line);padding:22px 0}
 .col:last-child{border-bottom:0}
+.dossier-row{grid-template-columns:1fr;gap:6px;padding:20px 0}
+.dossier-row b{font-size:30px}
+.process-grid{grid-template-columns:1fr 1fr}
+.pstep{padding:20px 24px 18px 0;border-bottom:1px solid var(--line)}
+.pstep:nth-child(2){border-right:0;padding-right:0}
 .step{grid-template-columns:1fr;gap:6px}
 .nav nav{display:none}
 .hero{padding:56px 0 40px}
@@ -149,10 +176,22 @@ section{padding:60px 0}
 .wrap{padding:0 20px}
 .lead{font-size:17px}
 h1{font-size:clamp(2.05rem,9vw,2.7rem)}
+.standards{margin-top:36px;row-gap:8px}
+.standards b,.standards span{border-right:0;margin-right:0;padding-right:14px}
+.process-grid{grid-template-columns:1fr}
+.pstep{border-right:0;padding:18px 0 16px}
+.pstep b{font-size:32px}
 .stat b{font-size:26px}
 .stat{padding:20px 14px 18px 0}
 .legal{display:block}
 .legal span{display:block;margin-bottom:6px}
+}
+@media(max-width:360px){
+.brand{gap:8px}
+.brand .mark{width:24px;height:24px;font-size:13px}
+.brand b{font-size:17px}
+.nav .mail{font-size:12px}
+.wrap{padding:0 16px}
 }
 @media(max-width:640px){
 .tablewrap{overflow:visible}
@@ -168,6 +207,7 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 }@media print{
   @page{size:A4;margin:16mm}
   body{background:#fff;font-size:10pt;line-height:1.55}
+  body::after{display:none}
   header{position:static;background:#fff}
   .nav{height:auto;padding:0 0 10px;border-bottom:1px solid #999}
   .nav nav,.nav .mail,.skip,.actions{display:none}
@@ -191,6 +231,7 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
   #flow{break-before:page}
   #flow .step{break-inside:avoid}
   .print-only{display:block;margin-top:16px;padding-top:9px;border-top:1px solid #999;font-size:10pt}
+  .print-quote{display:block;margin:18px 0 0;padding:0;border:0;font-family:"Noto Serif SC",serif;font-size:21pt;line-height:1.35;font-weight:600;color:#173D31}
   .dark{background:#fff!important;color:#000!important;border-top:1px solid #999}
   .dark h2,.dark .big,.dark p,.dark .sec-num{color:#000!important}
   .tablewrap{overflow:visible}
@@ -202,7 +243,9 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
   .tablewrap td::before{display:none}
   footer{padding:10px 0}
   .foot{display:none}
-  .legal{border-top:1px solid #999;margin-top:8px}
+  .legal{border-top:1px solid #999;margin-top:8px;font-size:8pt}
+  .legal span:last-child{display:none}
+  .faq summary::after{display:none}
 }
 
 
@@ -213,7 +256,7 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 <a class="skip" href="#main">跳到主要内容</a>
 <header>
 <div class="wrap nav">
-<a class="brand" href="index.html"><b>WCAG Baseline</b><span>Accessibility delivery</span></a>
+<a class="brand" href="index.html"><span aria-hidden="true" class="mark">W</span><b>WCAG Baseline</b><span>Accessibility delivery</span></a>
 <nav aria-label="Main">
 <a href="#why">Why</a><a href="#deliver">Deliverable</a><a href="#pricing">Pricing</a><a href="#process">Process</a><a href="#limits">Limits</a>
 </nav>
@@ -237,6 +280,9 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 <figcaption><span>Demo report · page 1</span><span>11 pages / 114 findings</span></figcaption>
 </figure>
 </div>
+<div aria-label="Standards referenced" class="wrap standards" role="group">
+<b>Referenced</b><span>WCAG 2.2 AA</span><span>EN 301 549</span><span>EAA 2019/882</span><span>ADA Title III</span>
+</div>
 </div>
 <div class="stats">
 <div class="wrap stats-grid">
@@ -250,10 +296,10 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 <div class="wrap">
 <div class="sec-head"><div class="sec-num">01 / Why now</div><h2>Accessibility is moving from legal to delivery</h2></div>
 <p class="intro">Clients are putting accessibility into supplier due diligence. A screenshot from a scanner does not survive that conversation. A scoped report with evidence, root causes and fix estimates does.</p>
-<div class="cols3" style="margin-top:40px">
-<div class="col"><span class="big">28 Jun 2025</span><p>The European Accessibility Act applies to covered products and services, with accessibility statements becoming part of market entry.</p></div>
-<div class="col"><span class="big">3,117</span><p>Website accessibility lawsuits filed in US federal court in 2025. Procurement, funding and IPO diligence now ask the same question.</p></div>
-<div class="col"><span class="big">20–30%</span><p>Share of WCAG criteria that automated rules can cover. We state the rest as manual scope, not as a certificate.</p></div>
+<div class="dossier">
+<div class="dossier-row"><div><span class="dlabel">EAA in force</span><b>28 Jun 2025</b></div><p>The European Accessibility Act applies to covered products and services, with accessibility statements becoming part of market entry.</p></div>
+<div class="dossier-row"><div><span class="dlabel">US federal filings</span><b>3,117</b></div><p>Website accessibility lawsuits filed in US federal court in 2025. Procurement, funding and IPO diligence now ask the same question.</p></div>
+<div class="dossier-row"><div><span class="dlabel">Automated coverage</span><b>20–30%</b></div><p>Share of WCAG criteria that automated rules can cover. We state the rest as manual scope, not as a certificate.</p></div>
 </div>
 <p class="note" style="margin-top:22px">Source: Seyfarth Shaw, ADA Title III annual filings, 2025 (US federal court). EAA applies from 28 June 2025.</p>
 </div>
@@ -292,17 +338,17 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 </tbody>
 </table>
 </div>
-<p class="note" style="margin-top:18px">Prices are in CNY. Invoice: labour-service invoice issued by an individual; no VAT special invoice. Full refund before delivery. Client contact stays with you. Mutual NDA available.</p>
+<p class="note" style="margin-top:18px">Prices are in CNY. Full refund before delivery. Client contact stays with you. Mutual NDA available. Invoice and contract details confirmed before signing.</p>
 </div>
 </section>
 <section id="process">
 <div class="wrap">
 <div class="sec-head"><div class="sec-num">04 / Process</div><h2>Four checkpoints in 48 hours</h2></div>
-<div class="steps">
-<div class="step"><b>01</b><h3>Scope</h3><p>Site URL, page cap, language, EAA statement yes/no. We confirm what is in scope.</p></div>
-<div class="step"><b>02</b><h3>Scan and review</h3><p>Automated rules plus manual keyboard, form, overlay and contrast checks.</p></div>
-<div class="step"><b>03</b><h3>White-label</h3><p>PDF and editable Markdown with your logo, colours and footer. Our name is removed.</p></div>
-<div class="step"><b>04</b><h3>Handover</h3><p>Seven days of technical Q&amp;A to you only. One re-scan within 30 days: ¥399.</p></div>
+<div class="process-grid">
+<div class="pstep"><b>01</b><h3>Scope</h3><p>Site URL, page cap, language, EAA statement yes/no. We confirm what is in scope.</p></div>
+<div class="pstep"><b>02</b><h3>Scan and review</h3><p>Automated rules plus manual keyboard, form, overlay and contrast checks.</p></div>
+<div class="pstep"><b>03</b><h3>White-label</h3><p>PDF and editable Markdown with your logo, colours and footer. Our name is removed.</p></div>
+<div class="pstep"><b>04</b><h3>Handover</h3><p>Seven days of technical Q&amp;A to you only. One re-scan within 30 days: ¥399.</p></div>
 </div>
 </div>
 </section>
@@ -344,7 +390,7 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 </div>
 </div>
 <div class="legal">
-<span>© 2026 WCAG Baseline · Independent accessibility delivery</span>
+<span>© 2026 WCAG Baseline · White-label accessibility delivery</span>
 <span>Public pages only. No forms submitted. No calls. No visitor tracking.</span>
 </div>
 </div>

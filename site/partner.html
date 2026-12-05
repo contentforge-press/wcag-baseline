@@ -7,6 +7,8 @@
 <title>白标伙伴计划 · WCAG Baseline</title>
 <meta content="你报价，我们交付。白标无障碍报告，单站毛利从 ¥4,000 起，客户归你。" name="description"/>
 <link href="https://contentforge-press.github.io/wcag-baseline/partner.html" rel="canonical"/>
+<link href="https://contentforge-press.github.io/wcag-baseline/partner.html" hreflang="zh-CN" rel="alternate"/>
+<link href="https://contentforge-press.github.io/wcag-baseline/" hreflang="x-default" rel="alternate"/>
 <meta content="#173D31" name="theme-color"/>
 <meta content="website" property="og:type"/>
 <meta content="WCAG Baseline" property="og:site_name"/>
@@ -17,10 +19,12 @@
 <meta content="https://contentforge-press.github.io/wcag-baseline/og-zh.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
+<meta content="白标伙伴计划 · WCAG Baseline" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="白标伙伴计划 · WCAG Baseline" name="twitter:title"/>
 <meta content="你报价，我们交付。白标无障碍报告，单站毛利从 ¥4,000 起，客户归你。" name="twitter:description"/>
 <meta content="https://contentforge-press.github.io/wcag-baseline/og-zh.png" name="twitter:image"/>
+<meta content="白标伙伴计划 · WCAG Baseline" name="twitter:image:alt"/>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="fonts/noto-sans-sc-400.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="fonts/noto-serif-sc-600.woff2" rel="preload" type="font/woff2"/>
@@ -33,6 +37,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.72 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.026;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 .serif,h1,h2,h3,.brand b{font-family:"Noto Serif SC","Songti SC",Georgia,serif}
 ::selection{background:#173D31;color:#F6F3EC}
 img{max-width:100%;height:auto}
@@ -44,7 +49,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .skip:focus{left:16px;top:12px;border:2px solid var(--ink)}
 header{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;height:72px;gap:32px}
-.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
+.brand .mark{width:28px;height:28px;background:var(--green);color:var(--paper);display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;line-height:1;flex:none}
 .brand b{font-size:21px;font-weight:700;letter-spacing:-.01em}
 .brand span{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
 .nav nav{margin-left:auto;display:flex;gap:26px}
@@ -62,7 +68,11 @@ h1{font-size:clamp(2.5rem,4.7vw,4.4rem);line-height:1.08;font-weight:700;letter-
 .btn:hover{background:var(--green2)}
 .link{font-size:15px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;color:var(--ink)}
 figure{margin:0}
-.cover{border:1px solid var(--line);background:#fff;padding:10px}
+.standards{display:flex;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:52px;padding-top:14px;gap:0}
+.standards b{font-size:10px;letter-spacing:.18em;color:var(--rust);text-transform:uppercase;font-weight:700;padding-right:18px;margin-right:18px;border-right:1px solid var(--line)}
+.standards span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-right:18px;margin-right:18px;border-right:1px solid var(--line);white-space:nowrap}
+.standards span:last-child{border-right:0;margin-right:0;padding-right:0}
+.cover{border:1px solid var(--line);background:#fff;padding:10px;box-shadow:0 30px 60px -48px rgba(20,24,22,.45)}
 .cover img{display:block;width:100%;height:auto}
 figcaption{font-size:12px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between;gap:12px}
 .stats{border-bottom:1px solid var(--line)}
@@ -82,8 +92,13 @@ h3{font-size:19px;line-height:1.45;font-weight:600;margin:0 0 8px}
 .col:last-child{border-right:0;padding-right:0}
 .col .big{display:block;font-family:"Noto Serif SC",serif;font-size:28px;font-weight:600;line-height:1.2;margin-bottom:8px}
 .col p{font-size:15px;color:#4A524C;margin:0}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.spread{border:1px solid var(--line);background:#fff;padding:8px}
+.dossier{margin-top:34px;border-top:1px solid var(--ink)}
+.dossier-row{display:grid;grid-template-columns:250px 1fr;gap:48px;padding:24px 0 26px;border-bottom:1px solid var(--line);align-items:baseline}
+.dossier-row .dlabel{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.dossier-row b{display:block;font-family:"Noto Serif SC",serif;font-size:34px;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.dossier-row p{margin:0;font-size:15px;color:#4A524C;max-width:44em}
+.split{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+.spread{border:1px solid var(--line);background:#fff;padding:8px;box-shadow:0 34px 70px -54px rgba(20,24,22,.45)}
 .spread img{display:block;width:100%;height:auto}
 .list{border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
 .list li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -103,6 +118,12 @@ tr.hl td{background:rgba(23,61,49,.045)}
 .step b{font-size:12px;letter-spacing:.12em;color:var(--rust);font-weight:700}
 .step h3{margin:0;font-size:20px}
 .step p{margin:0;font-size:14px;color:#4A524C}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:6px}
+.pstep{padding:22px 26px 8px 0;border-right:1px solid var(--line)}
+.pstep:last-child{border-right:0;padding-right:0}
+.pstep b{display:block;font-family:"Noto Serif SC",serif;font-size:38px;font-weight:600;line-height:1;color:var(--rust);letter-spacing:-.02em}
+.pstep h3{font-size:18px;margin:18px 0 8px}
+.pstep p{margin:0;font-size:14px;line-height:1.7;color:#4A524C;max-width:22em}
 .dark{background:var(--green);color:#F3EFE6;border-bottom:1px solid var(--green)}
 .dark h2{color:#F3EFE6}
 .dark .sec-num{color:#D9A56B}
@@ -123,6 +144,7 @@ footer{padding:56px 0 72px}
 .foot a:hover{color:var(--ink)}
 .legal{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .print-only{display:none}
+.print-quote{display:none}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:900px){
@@ -135,6 +157,11 @@ footer{padding:56px 0 72px}
 .cols3{grid-template-columns:1fr}
 .col{border-right:0;border-bottom:1px solid var(--line);padding:22px 0}
 .col:last-child{border-bottom:0}
+.dossier-row{grid-template-columns:1fr;gap:6px;padding:20px 0}
+.dossier-row b{font-size:30px}
+.process-grid{grid-template-columns:1fr 1fr}
+.pstep{padding:20px 24px 18px 0;border-bottom:1px solid var(--line)}
+.pstep:nth-child(2){border-right:0;padding-right:0}
 .step{grid-template-columns:1fr;gap:6px}
 .nav nav{display:none}
 .hero{padding:56px 0 40px}
@@ -148,10 +175,22 @@ section{padding:60px 0}
 .wrap{padding:0 20px}
 .lead{font-size:17px}
 h1{font-size:clamp(2.05rem,9vw,2.7rem)}
+.standards{margin-top:36px;row-gap:8px}
+.standards b,.standards span{border-right:0;margin-right:0;padding-right:14px}
+.process-grid{grid-template-columns:1fr}
+.pstep{border-right:0;padding:18px 0 16px}
+.pstep b{font-size:32px}
 .stat b{font-size:26px}
 .stat{padding:20px 14px 18px 0}
 .legal{display:block}
 .legal span{display:block;margin-bottom:6px}
+}
+@media(max-width:360px){
+.brand{gap:8px}
+.brand .mark{width:24px;height:24px;font-size:13px}
+.brand b{font-size:17px}
+.nav .mail{font-size:12px}
+.wrap{padding:0 16px}
 }
 @media(max-width:640px){
 .tablewrap{overflow:visible}
@@ -167,6 +206,7 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 }@media print{
   @page{size:A4;margin:16mm}
   body{background:#fff;font-size:10pt;line-height:1.55}
+  body::after{display:none}
   header{position:static;background:#fff}
   .nav{height:auto;padding:0 0 10px;border-bottom:1px solid #999}
   .nav nav,.nav .mail,.skip,.actions{display:none}
@@ -190,6 +230,7 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
   #flow{break-before:page}
   #flow .step{break-inside:avoid}
   .print-only{display:block;margin-top:16px;padding-top:9px;border-top:1px solid #999;font-size:10pt}
+  .print-quote{display:block;margin:18px 0 0;padding:0;border:0;font-family:"Noto Serif SC",serif;font-size:21pt;line-height:1.35;font-weight:600;color:#173D31}
   .dark{background:#fff!important;color:#000!important;border-top:1px solid #999}
   .dark h2,.dark .big,.dark p,.dark .sec-num{color:#000!important}
   .tablewrap{overflow:visible}
@@ -201,7 +242,9 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
   .tablewrap td::before{display:none}
   footer{padding:10px 0}
   .foot{display:none}
-  .legal{border-top:1px solid #999;margin-top:8px}
+  .legal{border-top:1px solid #999;margin-top:8px;font-size:8pt}
+  .legal span:last-child{display:none}
+  .faq summary::after{display:none}
 }
 
 
@@ -212,7 +255,7 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 <a class="skip" href="#main">跳到主要内容</a>
 <header>
 <div class="wrap nav">
-<a class="brand" href="zh.html"><b>WCAG Baseline</b><span>无障碍交付</span></a>
+<a class="brand" href="zh.html"><span aria-hidden="true" class="mark">W</span><b>WCAG Baseline</b><span>无障碍交付</span></a>
 <nav aria-label="主导航">
 <a href="#margin">账怎么算</a>
 <a href="#roles">分工</a>
@@ -267,6 +310,7 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 <div class="col"><span class="big">不碰</span><p>不联系你的客户，不报你的价，不在报告里露出品牌。合作期内不接你已报备的终端客户。</p></div>
 </div>
 <p class="print-only"><strong>下一步：</strong>发站点地址与页数上限到 opsdesk@agent.qq.com，先跑一份 5 页定向样例。24 小时内回。</p>
+<p class="print-only print-quote">“客户归你，报告也归你。”</p>
 </div>
 </section>
 <section id="flow">
@@ -318,8 +362,8 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 </div>
 </div>
 <div class="legal">
-<span>© 2026 WCAG Baseline · 独立无障碍交付</span>
-<span>只抓公开页面，未登录、未提交表单 · 不打电话 · 不收集访客数据</span>
+<span>© 2026 WCAG Baseline · 白标无障碍交付</span>
+<span>WCAG 2.2 AA · EN 301 549 · EAA / ADA　｜　只抓公开页面，未登录、未提交表单 · 不打电话 · 不收集访客数据</span>
 </div>
 </div>
 </footer>

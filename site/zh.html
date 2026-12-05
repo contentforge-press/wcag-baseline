@@ -7,7 +7,9 @@
 <title>WCAG Baseline · 白标无障碍合规报告，48 小时交付</title>
 <meta content="面向建站、SEO 与 Shopify 服务商的白标 WCAG 2.2 AA 无障碍报告。人民币计价，48 小时交付，支持 EAA 声明模板。" name="description"/>
 <link href="https://contentforge-press.github.io/wcag-baseline/zh.html" rel="canonical"/>
+<link href="https://contentforge-press.github.io/wcag-baseline/zh.html" hreflang="zh-CN" rel="alternate"/>
 <link href="https://contentforge-press.github.io/wcag-baseline/" hreflang="en" rel="alternate"/>
+<link href="https://contentforge-press.github.io/wcag-baseline/" hreflang="x-default" rel="alternate"/>
 <meta content="#173D31" name="theme-color"/>
 <meta content="website" property="og:type"/>
 <meta content="WCAG Baseline" property="og:site_name"/>
@@ -18,10 +20,12 @@
 <meta content="https://contentforge-press.github.io/wcag-baseline/og-zh.png" property="og:image"/>
 <meta content="1200" property="og:image:width"/>
 <meta content="630" property="og:image:height"/>
+<meta content="WCAG Baseline · 白标无障碍合规报告，48 小时交付" property="og:image:alt"/>
 <meta content="summary_large_image" name="twitter:card"/>
 <meta content="WCAG Baseline · 白标无障碍合规报告，48 小时交付" name="twitter:title"/>
 <meta content="面向建站、SEO 与 Shopify 服务商的白标 WCAG 2.2 AA 无障碍报告。人民币计价，48 小时交付，支持 EAA 声明模板。" name="twitter:description"/>
 <meta content="https://contentforge-press.github.io/wcag-baseline/og-zh.png" name="twitter:image"/>
+<meta content="WCAG Baseline · 白标无障碍合规报告，48 小时交付" name="twitter:image:alt"/>
 <link href="favicon.svg" rel="icon" type="image/svg+xml"/>
 <link as="font" crossorigin="" href="fonts/noto-sans-sc-400.woff2" rel="preload" type="font/woff2"/>
 <link as="font" crossorigin="" href="fonts/noto-serif-sc-600.woff2" rel="preload" type="font/woff2"/>
@@ -34,6 +38,7 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.72 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9999;opacity:.026;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 .serif,h1,h2,h3,.brand b{font-family:"Noto Serif SC","Songti SC",Georgia,serif}
 ::selection{background:#173D31;color:#F6F3EC}
 img{max-width:100%;height:auto}
@@ -45,7 +50,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var
 .skip:focus{left:16px;top:12px;border:2px solid var(--ink)}
 header{position:sticky;top:0;z-index:50;background:rgba(246,243,236,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;height:72px;gap:32px}
-.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none;color:var(--ink);flex:none}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);flex:none}
+.brand .mark{width:28px;height:28px;background:var(--green);color:var(--paper);display:grid;place-items:center;font-family:"Noto Serif SC",serif;font-size:15px;font-weight:700;line-height:1;flex:none}
 .brand b{font-size:21px;font-weight:700;letter-spacing:-.01em}
 .brand span{font-size:10px;letter-spacing:.18em;color:var(--muted);text-transform:uppercase}
 .nav nav{margin-left:auto;display:flex;gap:26px}
@@ -63,7 +69,11 @@ h1{font-size:clamp(2.5rem,4.7vw,4.4rem);line-height:1.08;font-weight:700;letter-
 .btn:hover{background:var(--green2)}
 .link{font-size:15px;text-decoration:none;border-bottom:1px solid var(--ink);padding-bottom:2px;color:var(--ink)}
 figure{margin:0}
-.cover{border:1px solid var(--line);background:#fff;padding:10px}
+.standards{display:flex;align-items:center;flex-wrap:wrap;border-top:1px solid var(--line);margin-top:52px;padding-top:14px;gap:0}
+.standards b{font-size:10px;letter-spacing:.18em;color:var(--rust);text-transform:uppercase;font-weight:700;padding-right:18px;margin-right:18px;border-right:1px solid var(--line)}
+.standards span{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-right:18px;margin-right:18px;border-right:1px solid var(--line);white-space:nowrap}
+.standards span:last-child{border-right:0;margin-right:0;padding-right:0}
+.cover{border:1px solid var(--line);background:#fff;padding:10px;box-shadow:0 30px 60px -48px rgba(20,24,22,.45)}
 .cover img{display:block;width:100%;height:auto}
 figcaption{font-size:12px;color:var(--muted);margin-top:10px;display:flex;justify-content:space-between;gap:12px}
 .stats{border-bottom:1px solid var(--line)}
@@ -83,8 +93,13 @@ h3{font-size:19px;line-height:1.45;font-weight:600;margin:0 0 8px}
 .col:last-child{border-right:0;padding-right:0}
 .col .big{display:block;font-family:"Noto Serif SC",serif;font-size:28px;font-weight:600;line-height:1.2;margin-bottom:8px}
 .col p{font-size:15px;color:#4A524C;margin:0}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.spread{border:1px solid var(--line);background:#fff;padding:8px}
+.dossier{margin-top:34px;border-top:1px solid var(--ink)}
+.dossier-row{display:grid;grid-template-columns:250px 1fr;gap:48px;padding:24px 0 26px;border-bottom:1px solid var(--line);align-items:baseline}
+.dossier-row .dlabel{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.dossier-row b{display:block;font-family:"Noto Serif SC",serif;font-size:34px;font-weight:600;line-height:1.15;letter-spacing:-.01em}
+.dossier-row p{margin:0;font-size:15px;color:#4A524C;max-width:44em}
+.split{display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center}
+.spread{border:1px solid var(--line);background:#fff;padding:8px;box-shadow:0 34px 70px -54px rgba(20,24,22,.45)}
 .spread img{display:block;width:100%;height:auto}
 .list{border-top:1px solid var(--line);margin:0;padding:0;list-style:none}
 .list li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
@@ -104,6 +119,12 @@ tr.hl td{background:rgba(23,61,49,.045)}
 .step b{font-size:12px;letter-spacing:.12em;color:var(--rust);font-weight:700}
 .step h3{margin:0;font-size:20px}
 .step p{margin:0;font-size:14px;color:#4A524C}
+.process-grid{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin-top:6px}
+.pstep{padding:22px 26px 8px 0;border-right:1px solid var(--line)}
+.pstep:last-child{border-right:0;padding-right:0}
+.pstep b{display:block;font-family:"Noto Serif SC",serif;font-size:38px;font-weight:600;line-height:1;color:var(--rust);letter-spacing:-.02em}
+.pstep h3{font-size:18px;margin:18px 0 8px}
+.pstep p{margin:0;font-size:14px;line-height:1.7;color:#4A524C;max-width:22em}
 .dark{background:var(--green);color:#F3EFE6;border-bottom:1px solid var(--green)}
 .dark h2{color:#F3EFE6}
 .dark .sec-num{color:#D9A56B}
@@ -124,6 +145,7 @@ footer{padding:56px 0 72px}
 .foot a:hover{color:var(--ink)}
 .legal{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 .print-only{display:none}
+.print-quote{display:none}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:900px){
@@ -136,6 +158,11 @@ footer{padding:56px 0 72px}
 .cols3{grid-template-columns:1fr}
 .col{border-right:0;border-bottom:1px solid var(--line);padding:22px 0}
 .col:last-child{border-bottom:0}
+.dossier-row{grid-template-columns:1fr;gap:6px;padding:20px 0}
+.dossier-row b{font-size:30px}
+.process-grid{grid-template-columns:1fr 1fr}
+.pstep{padding:20px 24px 18px 0;border-bottom:1px solid var(--line)}
+.pstep:nth-child(2){border-right:0;padding-right:0}
 .step{grid-template-columns:1fr;gap:6px}
 .nav nav{display:none}
 .hero{padding:56px 0 40px}
@@ -149,10 +176,22 @@ section{padding:60px 0}
 .wrap{padding:0 20px}
 .lead{font-size:17px}
 h1{font-size:clamp(2.05rem,9vw,2.7rem)}
+.standards{margin-top:36px;row-gap:8px}
+.standards b,.standards span{border-right:0;margin-right:0;padding-right:14px}
+.process-grid{grid-template-columns:1fr}
+.pstep{border-right:0;padding:18px 0 16px}
+.pstep b{font-size:32px}
 .stat b{font-size:26px}
 .stat{padding:20px 14px 18px 0}
 .legal{display:block}
 .legal span{display:block;margin-bottom:6px}
+}
+@media(max-width:360px){
+.brand{gap:8px}
+.brand .mark{width:24px;height:24px;font-size:13px}
+.brand b{font-size:17px}
+.nav .mail{font-size:12px}
+.wrap{padding:0 16px}
 }
 @media(max-width:640px){
 .tablewrap{overflow:visible}
@@ -168,6 +207,7 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 }@media print{
   @page{size:A4;margin:16mm}
   body{background:#fff;font-size:10pt;line-height:1.55}
+  body::after{display:none}
   header{position:static;background:#fff}
   .nav{height:auto;padding:0 0 10px;border-bottom:1px solid #999}
   .nav nav,.nav .mail,.skip,.actions{display:none}
@@ -191,6 +231,7 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
   #flow{break-before:page}
   #flow .step{break-inside:avoid}
   .print-only{display:block;margin-top:16px;padding-top:9px;border-top:1px solid #999;font-size:10pt}
+  .print-quote{display:block;margin:18px 0 0;padding:0;border:0;font-family:"Noto Serif SC",serif;font-size:21pt;line-height:1.35;font-weight:600;color:#173D31}
   .dark{background:#fff!important;color:#000!important;border-top:1px solid #999}
   .dark h2,.dark .big,.dark p,.dark .sec-num{color:#000!important}
   .tablewrap{overflow:visible}
@@ -202,7 +243,9 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
   .tablewrap td::before{display:none}
   footer{padding:10px 0}
   .foot{display:none}
-  .legal{border-top:1px solid #999;margin-top:8px}
+  .legal{border-top:1px solid #999;margin-top:8px;font-size:8pt}
+  .legal span:last-child{display:none}
+  .faq summary::after{display:none}
 }
 
 
@@ -213,7 +256,7 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 <a class="skip" href="#main">跳到主要内容</a>
 <header>
 <div class="wrap nav">
-<a class="brand" href="zh.html"><b>WCAG Baseline</b><span>无障碍交付</span></a>
+<a class="brand" href="zh.html"><span aria-hidden="true" class="mark">W</span><b>WCAG Baseline</b><span>无障碍交付</span></a>
 <nav aria-label="主导航">
 <a href="#why">为什么</a>
 <a href="#deliver">交付物</a>
@@ -241,6 +284,9 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 <figcaption><span>真实扫描 · 报告第 1 页</span><span>6 页 / 19 处</span></figcaption>
 </figure>
 </div>
+<div aria-label="依据标准" class="wrap standards" role="group">
+<b>依据</b><span>WCAG 2.2 AA</span><span>EN 301 549</span><span>EAA 2019/882</span><span>ADA Title III</span>
+</div>
 </div>
 <div class="stats">
 <div class="wrap stats-grid">
@@ -254,10 +300,10 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 <div class="wrap">
 <div class="sec-head"><div class="sec-num">01 / 为什么现在</div><h2>合规问题，已经从法务转到交付</h2></div>
 <p class="intro">客户开始把无障碍写进供应商尽调。做建站的，迟早会被问一句“你们的站合规吗”。发一张扫描截图过去，接不住这个问题；能接住的是一份有范围、有证据、有修法的报告。</p>
-<div class="cols3" style="margin-top:40px">
-<div class="col"><span class="big">2025-06-28</span><p>欧盟《欧洲无障碍法案》对相关产品与服务生效，进入欧盟市场的站点开始被要求提供无障碍声明。</p></div>
-<div class="col"><span class="big">3,117 起</span><p>2025 年美国联邦法院受理的网站无障碍诉讼。客户在采购、融资、上市尽调里都会碰到这一项。</p></div>
-<div class="col"><span class="big">20–30%</span><p>自动规则能覆盖的 WCAG 条目比例。剩下的键盘、读屏、认知路径，靠人工。我们在报告里写清楚。</p></div>
+<div class="dossier">
+<div class="dossier-row"><div><span class="dlabel">法规生效</span><b>2025-06-28</b></div><p>欧盟《欧洲无障碍法案》对相关产品与服务生效，进入欧盟市场的站点开始被要求提供无障碍声明。</p></div>
+<div class="dossier-row"><div><span class="dlabel">美国联邦诉讼</span><b>3,117 起</b></div><p>2025 年美国联邦法院受理的网站无障碍诉讼。客户在采购、融资、上市尽调里都会碰到这一项。</p></div>
+<div class="dossier-row"><div><span class="dlabel">自动规则覆盖</span><b>20–30%</b></div><p>自动规则能覆盖的 WCAG 条目比例。剩下的键盘、读屏、认知路径，靠人工。我们在报告里写清楚。</p></div>
 </div>
 <p class="note" style="margin-top:22px">数据：Seyfarth Shaw《ADA Title III》2025 年度统计（美国联邦法院）；EAA 生效日为 2025-06-28。</p>
 </div>
@@ -306,17 +352,17 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 </tbody>
 </table>
 </div>
-<p class="note" style="margin-top:18px">发票：自然人代开劳务发票，不开专票，这一点先说清。交付前可全额退；交付后 7 天内只对你答疑，不接触你的客户。可签双向 NDA。</p>
+<p class="note" style="margin-top:18px">交付前可全额退；交付后 7 天内只对你答疑，不接触你的客户。可签双向 NDA。发票与合同细节签约前确认。</p>
 </div>
 </section>
 <section id="process">
 <div class="wrap">
 <div class="sec-head"><div class="sec-num">04 / 流程</div><h2>48 小时，四个节点</h2></div>
-<div class="steps">
-<div class="step"><b>节点 01</b><h3>确认范围</h3><p>你给站点地址与页数上限。我们确认哪些页面在范围内，不扩张、不加价。</p></div>
-<div class="step"><b>节点 02</b><h3>扫描与人工复核</h3><p>自动规则跑一遍，再人工过键盘、表单、弹层与对比度。覆盖不到的地方写进报告。</p></div>
-<div class="step"><b>节点 03</b><h3>出报告</h3><p>中文或英文，PDF + 可编辑 Markdown。换成你的 logo、配色、页脚，我们不出现。</p></div>
-<div class="step"><b>节点 04</b><h3>答疑与复扫</h3><p>交付后 7 天内只对你答疑。30 天内同一站点复扫一次，¥399。</p></div>
+<div class="process-grid">
+<div class="pstep"><b>01</b><h3>确认范围</h3><p>你给站点地址与页数上限。我们确认哪些页面在范围内，不扩张、不加价。</p></div>
+<div class="pstep"><b>02</b><h3>扫描与人工复核</h3><p>自动规则跑一遍，再人工过键盘、表单、弹层与对比度。覆盖不到的地方写进报告。</p></div>
+<div class="pstep"><b>03</b><h3>出报告</h3><p>中文或英文，PDF + 可编辑 Markdown。换成你的 logo、配色、页脚，我们不出现。</p></div>
+<div class="pstep"><b>04</b><h3>答疑与复扫</h3><p>交付后 7 天内只对你答疑。30 天内同一站点复扫一次，¥399。</p></div>
 </div>
 </div>
 </section>
@@ -334,7 +380,7 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 <details><summary>报告能直接给客户吗？</summary><p>能。交付的是 PDF + 可编辑 Markdown，换成你的 logo、配色和页脚即可。报告里不出现我们的名字，也不放我们的联系方式。</p></details>
 <details><summary>客户问“这是认证吗”，怎么答？</summary><p>不是认证，是自动化基线报告。它按 WCAG 2.2 AA 规则扫描并人工复核，覆盖约 20–30% 的成功标准。需要认证或法律意见，走人工审计与律师。</p></details>
 <details><summary>你们会联系我的客户吗？</summary><p>不会。合同、发票、沟通都由你签，我们只对你。报告页脚留的是你的联系方式。</p></details>
-<details><summary>发票怎么开？</summary><p>自然人代开劳务发票，不开专票。如果客户必须专票，需要你这边开给客户，我们只对你开劳务发票。</p></details>
+<details><summary>发票怎么开？</summary><p>可开劳务发票，不开专票；类型与税率签约前确认。如果客户必须专票，需要你这边开给客户。</p></details>
 <details><summary>站点改版了怎么办？</summary><p>30 天内同一站点复扫一次 ¥399；超过 30 天按新单算。月报客户每月自动复扫，改版当月不额外收费。</p></details>
 <details><summary>怎么开始？</summary><p>发邮件到 opsdesk@agent.qq.com，标题写“样例”，附站点地址和页数上限。24 小时内回，先给一份定向样例，再谈单。</p></details>
 </div>
@@ -361,8 +407,8 @@ h1{font-size:clamp(2.05rem,9vw,2.7rem)}
 </div>
 </div>
 <div class="legal">
-<span>© 2026 WCAG Baseline · 独立无障碍交付</span>
-<span>只抓公开页面，未登录、未提交表单 · 不打电话 · 不收集访客数据</span>
+<span>© 2026 WCAG Baseline · 白标无障碍交付</span>
+<span>WCAG 2.2 AA · EN 301 549 · EAA / ADA　｜　只抓公开页面，未登录、未提交表单 · 不打电话 · 不收集访客数据</span>
 </div>
 </div>
 </footer>
