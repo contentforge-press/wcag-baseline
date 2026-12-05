@@ -1,18 +1,42 @@
-<!doctype html>
+<!DOCTYPE html>
+
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>白标伙伴计划 — WCAG Baseline</title>
-<meta name="description" content="你报价，我们交付。白标无障碍报告，单站毛利 ¥4,000 以上，客户归你。">
-<link rel="preconnect" href="https://miaoda.feishu.cn">
-<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>白标伙伴计划 · WCAG Baseline</title>
+<meta content="你报价，我们交付。白标无障碍报告，单站毛利从 ¥4,000 起，客户归你。" name="description"/>
+<link href="https://contentforge-press.github.io/wcag-baseline/partner.html" rel="canonical"/>
+<meta content="#173D31" name="theme-color"/>
+<meta content="website" property="og:type"/>
+<meta content="WCAG Baseline" property="og:site_name"/>
+<meta content="zh_CN" property="og:locale"/>
+<meta content="白标伙伴计划 · WCAG Baseline" property="og:title"/>
+<meta content="你报价，我们交付。白标无障碍报告，单站毛利从 ¥4,000 起，客户归你。" property="og:description"/>
+<meta content="https://contentforge-press.github.io/wcag-baseline/partner.html" property="og:url"/>
+<meta content="https://contentforge-press.github.io/wcag-baseline/og-zh.png" property="og:image"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="summary_large_image" name="twitter:card"/>
+<meta content="白标伙伴计划 · WCAG Baseline" name="twitter:title"/>
+<meta content="你报价，我们交付。白标无障碍报告，单站毛利从 ¥4,000 起，客户归你。" name="twitter:description"/>
+<meta content="https://contentforge-press.github.io/wcag-baseline/og-zh.png" name="twitter:image"/>
+<link href="favicon.svg" rel="icon" type="image/svg+xml"/>
+<link as="font" crossorigin="" href="fonts/noto-sans-sc-400.woff2" rel="preload" type="font/woff2"/>
+<link as="font" crossorigin="" href="fonts/noto-serif-sc-600.woff2" rel="preload" type="font/woff2"/>
 <style>
+@font-face{font-family:"Noto Serif SC";src:url("fonts/noto-serif-sc-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Serif SC";src:url("fonts/noto-serif-sc-700.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url("fonts/noto-sans-sc-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans SC";src:url("fonts/noto-sans-sc-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
 :root{--paper:#F6F3EC;--ink:#141816;--muted:#5D655F;--line:#D8D1C3;--green:#173D31;--green2:#235646;--rust:#8F3A22;--max:1200px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.72 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.72 "Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .serif,h1,h2,h3,.brand b{font-family:"Noto Serif SC","Songti SC",Georgia,serif}
+::selection{background:#173D31;color:#F6F3EC}
+img{max-width:100%;height:auto}
+section[id],.sec-head[id]{scroll-margin-top:88px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
 a{color:var(--green);text-underline-offset:4px;text-decoration-thickness:1px}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
@@ -65,8 +89,11 @@ h3{font-size:19px;line-height:1.45;font-weight:600;margin:0 0 8px}
 .list li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
 .list li b{font-weight:600}
 table{width:100%;border-collapse:collapse;margin-top:6px}
+.tablewrap{overflow-x:auto;margin-top:6px}
+.tablewrap table{min-width:560px;margin-top:0}
+.tablewrap:focus-visible{outline:3px solid var(--rust);outline-offset:4px}
 th{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 12px 10px 0;border-bottom:1px solid var(--ink);font-weight:600}
-td{padding:18px 12px 18px 0;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top}
+td{padding:18px 12px 18px 0;border-bottom:1px solid var(--line);font-size:15px;vertical-align:top;overflow-wrap:anywhere}
 td.price{font-family:"Noto Serif SC",serif;font-size:23px;font-weight:600;white-space:nowrap}
 tr.hl td{background:rgba(23,61,49,.045)}
 .badge{font-size:10px;letter-spacing:.08em;color:#fff;background:var(--rust);padding:3px 7px;margin-left:8px;vertical-align:2px}
@@ -95,36 +122,9 @@ footer{padding:56px 0 72px}
 .foot a{display:block;font-size:14px;text-decoration:none;color:var(--muted);margin:7px 0}
 .foot a:hover{color:var(--ink)}
 .legal{border-top:1px solid var(--line);margin-top:40px;padding-top:18px;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.print-only{display:none}
 
-@media print{
-  @page{size:A4;margin:16mm}
-  body{background:#fff;font-size:10pt;line-height:1.55}
-  header{position:static;background:#fff}
-  .nav{height:auto;padding:0 0 10px;border-bottom:1px solid #999}
-  .nav nav,.nav .mail,.skip,.actions{display:none}
-  .wrap{max-width:none;padding:0}
-  .hero{padding:18px 0 16px}
-  .hero-grid{display:block}
-  .cover{max-width:360px;margin-top:14px}
-  h1{font-size:26pt;margin-top:8px}
-  .lead{font-size:12pt;margin-top:10px}
-  .hero figure{display:none}
-  section{padding:12px 0}
-  h2{break-after:avoid}
-  tr{break-inside:avoid}
-  .sec-head{margin-bottom:12px;grid-template-columns:80px 1fr}
-  .sec-num{padding-top:6px}
-  h2{font-size:17pt}
-  .step{padding:8px 0}
-  .cols3{display:block}
-  .col{border:0;padding:4px 0}
-  .dark{background:#fff!important;color:#000!important;border-top:1px solid #999}
-  .dark h2,.dark .big,.dark p,.dark .sec-num{color:#000!important}
-  footer{padding:10px 0}
-  .foot{display:none}
-  .legal{border-top:1px solid #999;margin-top:8px}
-}
-
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media(max-width:900px){
 .hero-grid,.split,.foot{grid-template-columns:1fr;gap:36px}
 .stats-grid{grid-template-columns:1fr 1fr}
@@ -140,126 +140,188 @@ footer{padding:56px 0 72px}
 .hero{padding:56px 0 40px}
 section{padding:60px 0}
 }
+@media(max-width:560px){
+.nav{height:64px;gap:10px}
+.brand span{display:none}
+.brand b{font-size:19px}
+.nav .mail{font-size:13px;margin-left:auto;border-bottom-width:1px}
+.wrap{padding:0 20px}
+.lead{font-size:17px}
+h1{font-size:clamp(2.05rem,9vw,2.7rem)}
+.stat b{font-size:26px}
+.stat{padding:20px 14px 18px 0}
+.legal{display:block}
+.legal span{display:block;margin-bottom:6px}
+}
+@media(max-width:640px){
+.tablewrap{overflow:visible}
+.tablewrap table{min-width:0}
+.tablewrap thead{display:none}
+.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%}
+.tablewrap tr{padding:14px 0;border-bottom:1px solid var(--line)}
+.tablewrap td{border:0;padding:4px 0;display:grid;grid-template-columns:92px 1fr;gap:10px;font-size:15px}
+.tablewrap td::before{content:attr(data-label);color:var(--muted);font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding-top:4px}
+.tablewrap td.price{font-size:21px;white-space:normal}
+.tablewrap td[data-label]{font-weight:400}
+.tablewrap tr td:first-child{font-weight:600;font-size:16px}
+}@media print{
+  @page{size:A4;margin:16mm}
+  body{background:#fff;font-size:10pt;line-height:1.55}
+  header{position:static;background:#fff}
+  .nav{height:auto;padding:0 0 10px;border-bottom:1px solid #999}
+  .nav nav,.nav .mail,.skip,.actions{display:none}
+  .wrap{max-width:none;padding:0}
+  .hero{padding:18px 0 16px}
+  .hero-grid{display:block}
+  .cover{max-width:360px;margin-top:14px}
+  h1{font-size:26pt;margin-top:8px}
+  .lead{font-size:12pt;margin-top:10px}
+  .hero figure{display:none}
+  section{padding:12px 0}
+  h2{break-after:avoid}
+  tr{break-inside:avoid}
+  .sec-head{margin-bottom:10px;grid-template-columns:1fr;gap:2px}
+  .sec-num{padding-top:0}
+  h2{font-size:17pt}
+  .step{padding:8px 0}
+  .cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .col{border:0;padding:0}
+  .step{grid-template-columns:88px 1fr 220px;gap:16px}
+  #flow{break-before:page}
+  #flow .step{break-inside:avoid}
+  .print-only{display:block;margin-top:16px;padding-top:9px;border-top:1px solid #999;font-size:10pt}
+  .dark{background:#fff!important;color:#000!important;border-top:1px solid #999}
+  .dark h2,.dark .big,.dark p,.dark .sec-num{color:#000!important}
+  .tablewrap{overflow:visible}
+  .tablewrap table{display:table;min-width:0;width:100%}
+  .tablewrap thead{display:table-header-group}
+  .tablewrap tbody{display:table-row-group}
+  .tablewrap tr{display:table-row;padding:0;border:0}
+  .tablewrap th,.tablewrap td{display:table-cell;padding:6px 8px 6px 0;border-bottom:1px solid #999}
+  .tablewrap td::before{display:none}
+  footer{padding:10px 0}
+  .foot{display:none}
+  .legal{border-top:1px solid #999;margin-top:8px}
+}
+
+
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"WCAG Baseline","url":"https://contentforge-press.github.io/wcag-baseline/","email":"opsdesk@agent.qq.com","description":"White-label WCAG 2.2 AA accessibility baseline reports, delivered in 48 hours under the partner's brand.","serviceType":"White-label accessibility reports","areaServed":["China","European Union","United States"],"priceRange":"CNY 1,499-3,499","sameAs":["https://github.com/contentforge-press/wcag-baseline"]}</script>
 </head>
 <body>
 <a class="skip" href="#main">跳到主要内容</a>
-
 <header>
-  <div class="wrap nav">
-    <a class="brand" href="zh.html"><b>WCAG Baseline</b><span>无障碍交付</span></a>
-    <nav aria-label="主导航">
-      <a href="#margin">账怎么算</a>
-      <a href="#roles">分工</a>
-      <a href="#flow">48 小时</a>
-      <a href="#limits">边界</a>
-      <a href="#start">合作</a>
-    </nav>
-    <a class="mail" href="mailto:opsdesk@agent.qq.com?subject=%E7%94%B3%E8%AF%B7%E7%99%BD%E6%A0%87%E5%90%88%E4%BD%9C">申请合作 →</a>
-  </div>
+<div class="wrap nav">
+<a class="brand" href="zh.html"><b>WCAG Baseline</b><span>无障碍交付</span></a>
+<nav aria-label="主导航">
+<a href="#margin">账怎么算</a>
+<a href="#roles">分工</a>
+<a href="#flow">48 小时</a>
+<a href="#limits">边界</a>
+<a href="#start">合作</a>
+</nav>
+<a class="mail" href="mailto:opsdesk@agent.qq.com?subject=%E7%94%B3%E8%AF%B7%E7%99%BD%E6%A0%87%E5%90%88%E4%BD%9C">申请合作 →</a>
+</div>
 </header>
-
 <main id="main">
-  <div class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <div class="kicker">白标伙伴计划</div>
-        <h1>你报价，我们交付</h1>
-        <p class="lead">你掌握客户、合同和发票；我们负责扫描、报告、复扫和答疑。报告署你的名字，终端客户不知道我们的存在。</p>
-        <div class="actions">
-          <a class="btn" href="mailto:opsdesk@agent.qq.com?subject=%E7%94%B3%E8%AF%B7%E7%99%BD%E6%A0%87%E5%90%88%E4%BD%9C">申请合作</a>
-          <a class="link" href="zh.html#pricing">看采购价</a>
-        </div>
-      </div>
-      <figure>
-        <div class="cover"><img src="sample-cover.png" alt="白标报告封面示例"></div>
-        <figcaption><span>白标交付 · 可替换 logo 与页脚</span><span>48 小时</span></figcaption>
-      </figure>
-    </div>
-  </div>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head" id="margin"><div class="sec-num">01 / 账怎么算</div><h2>单站毛利，落在 ¥4,000 以上</h2></div>
-      <table>
-        <thead><tr><th>方案</th><th>你的采购价</th><th>建议市场报价</th><th>单站毛利</th></tr></thead>
-        <tbody>
-          <tr><td>基础版 · 25 页以内</td><td class="price">¥1,999</td><td>¥6,000–8,000</td><td>¥4,000–6,000</td></tr>
-          <tr class="hl"><td>标准版 · 50 页 + EAA 声明</td><td class="price">¥3,499</td><td>¥8,000–12,000</td><td>¥4,500–8,500</td></tr>
-          <tr><td>月报 · 每月复扫</td><td class="price">¥599 / 月</td><td>¥1,500–2,000 / 月</td><td>¥900–1,400 / 月</td></tr>
-        </tbody>
-      </table>
-      <p class="note" style="margin-top:18px">首单试做 ¥1,499，25 页以内。报价由你定，我们不对外公开你的采购价，也不接触你的客户。</p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head" id="roles"><div class="sec-num">02 / 分工</div><h2>谁做什么，写清楚</h2></div>
-      <div class="cols3">
-        <div class="col"><span class="big">你</span><p>客户关系、报价、合同、发票、交付节奏。报告换成你的品牌，页脚留你的联系方式。</p></div>
-        <div class="col"><span class="big">我们</span><p>扫描、人工复核、报告、EAA 声明模板、复扫、7 天内答疑。只对你，不对终端。</p></div>
-        <div class="col"><span class="big">不碰</span><p>不联系你的客户，不报你的价，不在报告里露出品牌。合作期内不接你已报备的终端客户。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="sec-head" id="flow"><div class="sec-num">03 / 48 小时</div><h2>从确认到交付</h2></div>
-      <div class="steps">
-        <div class="step"><b>第 1 步</b><h3>你发范围</h3><p>站点地址、页数上限、语言（中文/英文）、是否需要 EAA 声明。</p></div>
-        <div class="step"><b>第 2 步</b><h3>我们扫描</h3><p>自动规则 + 人工复核，出问题清单与根因归并。</p></div>
-        <div class="step"><b>第 3 步</b><h3>换你的品牌</h3><p>PDF + Markdown，替换 logo、配色、页脚，交付前给你确认。</p></div>
-        <div class="step"><b>第 4 步</b><h3>你交付客户</h3><p>7 天内客户有技术问题，我们只对你答疑；30 天内复扫一次 ¥399。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="dark">
-    <div class="wrap">
-      <div class="sec-head" id="limits"><div class="sec-num">04 / 边界</div><h2>能承诺的，和不能承诺的</h2></div>
-      <p class="big">能承诺：48 小时、白标、证据可复现、覆盖范围写清楚。</p>
-      <p style="max-width:46em">不能承诺：100% 合规、通过某平台审核、替代法律意见。自动扫描覆盖约 20–30%，其余靠人工；报告里会把未覆盖项列出来。客户如果要“包过”，这单不要接。</p>
-    </div>
-  </section>
-
-  <section class="faq">
-    <div class="wrap">
-      <div class="sec-head" id="start"><div class="sec-num">05 / 合作</div><h2>怎么开始</h2></div>
-      <details><summary>需要签合同吗？</summary><p>首单可以用简化协议：范围、页数、交付时间、价格、保密。长期合作再签框架协议。</p></details>
-      <details><summary>可以给我客户案例吗？</summary><p>可以给匿名样例和完整演示报告；具体客户名不便公开。定向样例用你的站点跑，不公开。</p></details>
-      <details><summary>你们接终端客户吗？</summary><p>不接。这个计划只对服务商，终端客户归你。合作期内你报备的客户，我们不直接联系。</p></details>
-      <details><summary>首单怎么算？</summary><p>首单 ¥1,499，25 页以内，48 小时。满意再谈标准版；不满意，交付前可全额退。</p></details>
-    </div>
-  </section>
-
+<div class="hero">
+<div class="wrap hero-grid">
+<div>
+<div class="kicker">白标伙伴计划</div>
+<h1>你报价，我们交付</h1>
+<p class="lead">你掌握客户、合同和发票；我们负责扫描、报告、复扫和答疑。报告署你的名字，终端客户不知道我们的存在。</p>
+<div class="actions">
+<a class="btn" href="mailto:opsdesk@agent.qq.com?subject=%E7%94%B3%E8%AF%B7%E7%99%BD%E6%A0%87%E5%90%88%E4%BD%9C">申请合作</a>
+<a class="link" href="zh.html#pricing">看采购价</a>
+<a class="link" href="partner.pdf">PDF 版</a>
+</div>
+</div>
+<figure>
+<div class="cover"><img alt="白标报告封面示例" decoding="async" height="1555" src="sample-cover.png" width="1100"/></div>
+<figcaption><span>白标交付 · 可替换 logo 与页脚</span><span>48 小时</span></figcaption>
+</figure>
+</div>
+</div>
+<section id="margin">
+<div class="wrap">
+<div class="sec-head"><div class="sec-num">01 / 账怎么算</div><h2>单站项目毛利，从 ¥4,000 起</h2></div>
+<div aria-label="白标毛利测算" class="tablewrap" role="region" tabindex="0">
+<table role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">方案</th><th role="columnheader" scope="col">你的采购价</th><th role="columnheader" scope="col">建议市场报价</th><th role="columnheader" scope="col">单站毛利</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><td data-label="方案" role="cell">基础版 · 25 页以内</td><td class="price" data-label="你的采购价" role="cell">¥1,999</td><td data-label="建议市场报价" role="cell">¥6,000–8,000</td><td data-label="单站毛利" role="cell">¥4,000–6,000</td></tr>
+<tr class="hl" role="row"><td data-label="方案" role="cell">标准版 · 50 页 + EAA 声明</td><td class="price" data-label="你的采购价" role="cell">¥3,499</td><td data-label="建议市场报价" role="cell">¥8,000–12,000</td><td data-label="单站毛利" role="cell">¥4,500–8,500</td></tr>
+<tr role="row"><td data-label="方案" role="cell">月报 · 每月复扫</td><td class="price" data-label="你的采购价" role="cell">¥599 / 月</td><td data-label="建议市场报价" role="cell">¥1,500–2,000 / 月</td><td data-label="单站毛利" role="cell">¥900–1,400 / 月</td></tr>
+</tbody>
+</table>
+</div>
+<p class="note" style="margin-top:18px">首单试做 ¥1,499，25 页以内。报价由你定，我们不对外公开你的采购价，也不接触你的客户。</p>
+</div>
+</section>
+<section id="roles">
+<div class="wrap">
+<div class="sec-head"><div class="sec-num">02 / 分工</div><h2>谁做什么，写清楚</h2></div>
+<div class="cols3">
+<div class="col"><span class="big">你</span><p>客户关系、报价、合同、发票、交付节奏。报告换成你的品牌，页脚留你的联系方式。</p></div>
+<div class="col"><span class="big">我们</span><p>扫描、人工复核、报告、EAA 声明模板、复扫、7 天内答疑。只对你，不对终端。</p></div>
+<div class="col"><span class="big">不碰</span><p>不联系你的客户，不报你的价，不在报告里露出品牌。合作期内不接你已报备的终端客户。</p></div>
+</div>
+<p class="print-only"><strong>下一步：</strong>发站点地址与页数上限到 opsdesk@agent.qq.com，先跑一份 5 页定向样例。24 小时内回。</p>
+</div>
+</section>
+<section id="flow">
+<div class="wrap">
+<div class="sec-head"><div class="sec-num">03 / 48 小时</div><h2>从确认到交付</h2></div>
+<div class="steps">
+<div class="step"><b>第 1 步</b><h3>你发范围</h3><p>站点地址、页数上限、语言（中文/英文）、是否需要 EAA 声明。</p></div>
+<div class="step"><b>第 2 步</b><h3>我们扫描</h3><p>自动规则 + 人工复核，出问题清单与根因归并。</p></div>
+<div class="step"><b>第 3 步</b><h3>换你的品牌</h3><p>PDF + Markdown，替换 logo、配色、页脚，交付前给你确认。</p></div>
+<div class="step"><b>第 4 步</b><h3>你交付客户</h3><p>7 天内客户有技术问题，我们只对你答疑；30 天内复扫一次 ¥399。</p></div>
+</div>
+</div>
+</section>
+<section class="dark" id="limits">
+<div class="wrap">
+<div class="sec-head"><div class="sec-num">04 / 边界</div><h2>能承诺的，和不能承诺的</h2></div>
+<p class="big">能承诺：48 小时、白标、证据可复现、覆盖范围写清楚。</p>
+<p style="max-width:46em">不能承诺：100% 合规、通过某平台审核、替代法律意见。自动扫描覆盖约 20–30%，其余靠人工；报告里会把未覆盖项列出来。客户如果要“包过”，这单不要接。</p>
+</div>
+</section>
+<section class="faq" id="start">
+<div class="wrap">
+<div class="sec-head"><div class="sec-num">05 / 合作</div><h2>怎么开始</h2></div>
+<details><summary>需要签合同吗？</summary><p>首单可以用简化协议：范围、页数、交付时间、价格、保密。长期合作再签框架协议。</p></details>
+<details><summary>可以给我客户案例吗？</summary><p>可以给匿名样例和完整演示报告；具体客户名不便公开。定向样例用你的站点跑，不公开。</p></details>
+<details><summary>你们接终端客户吗？</summary><p>不接。这个计划只对服务商，终端客户归你。合作期内你报备的客户，我们不直接联系。</p></details>
+<details><summary>首单怎么算？</summary><p>首单 ¥1,499，25 页以内，48 小时。满意再谈标准版；不满意，交付前可全额退。</p></details>
+</div>
+</section>
 <footer>
-  <div class="wrap">
-    <div class="foot">
-      <div>
-        <h4>WCAG Baseline</h4>
-        <p>白标无障碍合规报告。面向建站、SEO 与 Shopify 服务商。</p>
-        <p><a href="mailto:opsdesk@agent.qq.com" style="display:inline">opsdesk@agent.qq.com</a></p>
-      </div>
-      <div>
-        <h4>资料</h4>
-        <a href="sample-public.pdf">匿名样例（PDF）</a>
-        <a href="sample-report.html">完整演示报告</a>
-        <a href="partner.html">白标伙伴计划</a>
-      </div>
-      <div>
-        <h4>其他</h4>
-        <a href="index.html">English</a>
-        <a href="https://github.com/contentforge-press/wcag-baseline">GitHub（MIT）</a>
-        <a href="#limits">能力边界</a>
-      </div>
-    </div>
-    <div class="legal">
-      <span>© 2026 WCAG Baseline · 独立无障碍交付</span>
-      <span>只抓公开页面，未登录、未提交表单 · 不打电话</span>
-    </div>
-  </div>
+<div class="wrap">
+<div class="foot">
+<div>
+<h4>WCAG Baseline</h4>
+<p>白标无障碍合规报告。面向建站、SEO 与 Shopify 服务商。</p>
+<p><a href="mailto:opsdesk@agent.qq.com" style="display:inline">opsdesk@agent.qq.com</a></p>
+</div>
+<div>
+<h4>资料</h4>
+<a href="sample-public.pdf">匿名样例（PDF）</a>
+<a href="sample-report.html">完整演示报告</a>
+<a href="partner.html">白标伙伴计划</a>
+</div>
+<div>
+<h4>其他</h4>
+<a href="index.html" hreflang="en" lang="en">English</a>
+<a href="https://github.com/contentforge-press/wcag-baseline">GitHub（MIT）</a>
+<a href="#limits">能力边界</a>
+</div>
+</div>
+<div class="legal">
+<span>© 2026 WCAG Baseline · 独立无障碍交付</span>
+<span>只抓公开页面，未登录、未提交表单 · 不打电话 · 不收集访客数据</span>
+</div>
+</div>
 </footer>
 </main>
 </body>

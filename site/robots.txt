@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://contentforge-press.github.io/wcag-baseline/sitemap.xml

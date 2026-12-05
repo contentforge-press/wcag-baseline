@@ -1,20 +1,23 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sample report — WCAG Baseline</title>
-<meta name="description" content="A 14-page white-label accessibility baseline report produced from an 11-page scan.">
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>White-label sample report | WCAG Baseline</title>
+<meta content="A 14-page white-label accessibility baseline report produced from an 11-page scan." name="description"/>
 <style>
-:root{--ink:#0b1220;--body:#334155;--muted:#64748b;--line:#e2e8f0;--soft:#f8fafc}
+@font-face{font-family:"NSerif";src:url("fonts/noto-serif-sc-600.woff2") format("woff2");font-weight:600;font-display:swap}
+:root{--ink:#141816;--body:#333B36;--muted:#5D655F;--line:#D8D1C3;--soft:#F6F3EC}
 *{box-sizing:border-box}
 body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
 font-size:17px;line-height:1.65;color:var(--body);background:#fff}
 header{border-bottom:1px solid var(--line)}
 .bar{max-width:900px;margin:0 auto;padding:16px 24px;display:flex;align-items:center;gap:10px}
 .brand{display:flex;align-items:center;gap:9px;font-weight:750;color:var(--ink);text-decoration:none}
-.mark{width:24px;height:24px;border-radius:6px;background:var(--ink);position:relative}
-.mark::after{content:"";position:absolute;left:6px;top:6px;width:12px;height:12px;border-radius:3px;background:#5eead4}
-.back{margin-left:auto;color:#115e59;font-size:.9rem}
+.mark{width:24px;height:24px;border-radius:2px;background:#173D31;position:relative}
+.mark::after{content:"";position:absolute;left:6px;top:6px;width:12px;height:12px;border-radius:1px;background:#F6F3EC}
+.back{margin-left:auto;color:#173D31;font-size:.9rem}
+.tag{font-size:.68rem;letter-spacing:.14em;color:#8F3A22;font-weight:650}
 main{max-width:900px;margin:0 auto;padding:40px 24px 72px}
-h1,h2,h3{color:var(--ink);line-height:1.2;letter-spacing:-.02em}
+h1,h2,h3{font-family:"NSerif",Georgia,serif;color:var(--ink);line-height:1.2;letter-spacing:-.02em}
 h1{font-size:2rem;margin:0 0 1rem}
 h2{font-size:1.3rem;margin:2.4rem 0 .8rem;padding-bottom:.35rem;border-bottom:1px solid var(--line)}
 h3{font-size:1.05rem;margin:1.8rem 0 .5rem}
@@ -22,74 +25,86 @@ p{margin:.65rem 0}
 ul,ol{padding-left:22px}
 li{margin:.3rem 0}
 table{width:100%;border-collapse:collapse;margin:1rem 0 1.6rem;font-size:.88rem}
+.tablewrap{overflow-x:auto;margin:1rem 0 1.6rem}
+.tablewrap table{min-width:520px;margin:0}
 th{background:var(--soft);text-align:left;font-weight:650}
-th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top}
+th,td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;overflow-wrap:anywhere}
 code{background:var(--soft);padding:1px 4px;border-radius:3px;font-size:.88em}
 pre{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:12px;overflow-x:auto}
 pre code{background:none;padding:0}
-blockquote{margin:1rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid #0d9488;color:var(--muted)}
+blockquote{margin:1rem 0;padding:.2rem 0 .2rem 1rem;border-left:3px solid #8F3A22;color:var(--muted)}
 hr{border:0;border-top:1px solid var(--line);margin:2rem 0}
 footer{border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
 footer .bar{padding:20px 24px}
+@media(max-width:640px){
+.tablewrap{overflow:visible}
+.tablewrap table{min-width:0}
+.tablewrap thead{display:none}
+.tablewrap table,.tablewrap tbody,.tablewrap tr,.tablewrap td{display:block;width:100%}
+.tablewrap tr{padding:10px 0;border-bottom:1px solid var(--line)}
+.tablewrap td{border:0;padding:4px 0;display:grid;grid-template-columns:94px 1fr;gap:10px}
+.tablewrap td::before{content:attr(data-label);color:var(--muted);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;padding-top:3px}
+.tablewrap tr td:first-child{font-weight:650;color:var(--ink)}
+}
 </style></head><body>
-<header><div class="bar"><a class="brand" href="./"><span class="mark" aria-hidden="true"></span> WCAG Baseline</a>
-<a class="back" href="./">← Back to home</a></div></header>
+<header><div class="bar"><a class="brand" href="./"><span aria-hidden="true" class="mark"></span> Demo Agency</a><span class="tag">WHITE-LABEL SAMPLE</span>
+<a class="back" href="./">← Back to WCAG Baseline</a></div></header>
 <main><h1>Accessibility Baseline Report — Northwind Coffee</h1>
-<p><strong>Prepared for:</strong> Northwind Coffee<br />
-<strong>Prepared by:</strong> Demo Agency Accessibility Team<br />
-<strong>Site:</strong> demo-store.example<br />
-<strong>Date:</strong> 2026-12-04<br />
+<p><strong>Prepared for:</strong> Northwind Coffee<br/>
+<strong>Prepared by:</strong> Demo Agency Accessibility Team<br/>
+<strong>Site:</strong> demo-store.example<br/>
+<strong>Date:</strong> 2026-12-04<br/>
 <strong>Standard:</strong> WCAG 2.2 Level AA (automated rules)</p>
 <blockquote>
 <p>White-label document. Replace the agency name, logo and colours before delivery. This is an automated baseline, not a conformance certification.</p>
 </blockquote>
-<hr />
+<hr/>
 <h2>1. Executive summary</h2>
-<table>
-<thead>
-<tr>
-<th>Item</th>
-<th>Result</th>
+<div aria-label="报告表格" class="tablewrap" role="region" tabindex="0"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">Item</th>
+<th role="columnheader">Result</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>Pages scanned</td>
-<td>11</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Item" role="cell">Pages scanned</td>
+<td data-label="Result" role="cell">11</td>
 </tr>
-<tr>
-<td>Issue instances</td>
-<td><strong>114</strong></td>
+<tr role="row">
+<td data-label="Item" role="cell">Issue instances</td>
+<td data-label="Result" role="cell"><strong>114</strong></td>
 </tr>
-<tr>
-<td>Critical (blocks a task)</td>
-<td>42</td>
+<tr role="row">
+<td data-label="Item" role="cell">Critical (blocks a task)</td>
+<td data-label="Result" role="cell">42</td>
 </tr>
-<tr>
-<td>Serious (major friction)</td>
-<td>72</td>
+<tr role="row">
+<td data-label="Item" role="cell">Serious (major friction)</td>
+<td data-label="Result" role="cell">72</td>
 </tr>
-<tr>
-<td>Moderate / minor</td>
-<td>0</td>
+<tr role="row">
+<td data-label="Item" role="cell">Moderate / minor</td>
+<td data-label="Result" role="cell">0</td>
 </tr>
-<tr>
-<td>Distinct rules triggered</td>
-<td>11</td>
+<tr role="row">
+<td data-label="Item" role="cell">Distinct rules triggered</td>
+<td data-label="Result" role="cell">11</td>
 </tr>
-<tr>
-<td>Shared components responsible</td>
-<td>10</td>
+<tr role="row">
+<td data-label="Item" role="cell">Shared components responsible</td>
+<td data-label="Result" role="cell">10</td>
 </tr>
-<tr>
-<td>Estimated remediation</td>
-<td><strong>6.0 developer hours</strong></td>
+<tr role="row">
+<td data-label="Item" role="cell">Estimated remediation</td>
+<td data-label="Result" role="cell"><strong>6.0 developer hours</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Bottom line:</strong> 114 instances trace back to 10 shared components. Fixing those components clears the findings at the source instead of patching page by page.</p>
 <p><strong>What this is not:</strong> an automated baseline, not a manual WCAG conformance audit. Automated rules cover roughly 20–30% of success criteria; keyboard-only and screen-reader journeys require the manual add-on.</p>
-<hr />
+<hr/>
 <h2>2. Scope and method</h2>
 <ul>
 <li>Engine: axe-core 4.x, WCAG 2.2 A/AA rule tags, rendered in headless Chromium via Playwright.</li>
@@ -98,157 +113,157 @@ footer .bar{padding:20px 24px}
 <li>Not covered: authenticated areas, third-party checkout, PDFs, screen-reader output, cognitive-load testing.</li>
 <li>Automated coverage is estimated at 20–30% of success criteria by count; it is not a certification.</li>
 </ul>
-<hr />
+<hr/>
 <h2>3. Findings overview</h2>
-<table>
-<thead>
-<tr>
-<th>Impact</th>
-<th>Instances</th>
-<th>Share</th>
+<div aria-label="报告表格" class="tablewrap" role="region" tabindex="0"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">Impact</th>
+<th role="columnheader">Instances</th>
+<th role="columnheader">Share</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>Critical</td>
-<td>42</td>
-<td>37%</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Impact" role="cell">Critical</td>
+<td data-label="Instances" role="cell">42</td>
+<td data-label="Share" role="cell">37%</td>
 </tr>
-<tr>
-<td>Serious</td>
-<td>72</td>
-<td>63%</td>
+<tr role="row">
+<td data-label="Impact" role="cell">Serious</td>
+<td data-label="Instances" role="cell">72</td>
+<td data-label="Share" role="cell">63%</td>
 </tr>
 </tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>WCAG principle</th>
-<th>Instances</th>
+</table></div>
+<div aria-label="报告表格" class="tablewrap" role="region" tabindex="0"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">WCAG principle</th>
+<th role="columnheader">Instances</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>Perceivable (1.x)</td>
-<td>58</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="WCAG principle" role="cell">Perceivable (1.x)</td>
+<td data-label="Instances" role="cell">58</td>
 </tr>
-<tr>
-<td>Operable (2.x)</td>
-<td>26</td>
+<tr role="row">
+<td data-label="WCAG principle" role="cell">Operable (2.x)</td>
+<td data-label="Instances" role="cell">26</td>
 </tr>
-<tr>
-<td>Understandable (3.x)</td>
-<td>9</td>
+<tr role="row">
+<td data-label="WCAG principle" role="cell">Understandable (3.x)</td>
+<td data-label="Instances" role="cell">9</td>
 </tr>
-<tr>
-<td>Robust (4.x)</td>
-<td>21</td>
+<tr role="row">
+<td data-label="WCAG principle" role="cell">Robust (4.x)</td>
+<td data-label="Instances" role="cell">21</td>
 </tr>
 </tbody>
-</table>
-<table>
-<thead>
-<tr>
-<th>Rule</th>
-<th>WCAG</th>
-<th>Level</th>
-<th>Instances</th>
-<th>Pages</th>
+</table></div>
+<div aria-label="报告表格" class="tablewrap" role="region" tabindex="0"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">Rule</th>
+<th role="columnheader">WCAG</th>
+<th role="columnheader">Level</th>
+<th role="columnheader">Instances</th>
+<th role="columnheader">Pages</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>color-contrast</code></td>
-<td>1.4.3</td>
-<td>AA</td>
-<td>30</td>
-<td>11</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Rule" role="cell"><code>color-contrast</code></td>
+<td data-label="WCAG" role="cell">1.4.3</td>
+<td data-label="Level" role="cell">AA</td>
+<td data-label="Instances" role="cell">30</td>
+<td data-label="Pages" role="cell">11</td>
 </tr>
-<tr>
-<td><code>image-alt</code></td>
-<td>1.1.1</td>
-<td>A</td>
-<td>28</td>
-<td>11</td>
+<tr role="row">
+<td data-label="Rule" role="cell"><code>image-alt</code></td>
+<td data-label="WCAG" role="cell">1.1.1</td>
+<td data-label="Level" role="cell">A</td>
+<td data-label="Instances" role="cell">28</td>
+<td data-label="Pages" role="cell">11</td>
 </tr>
-<tr>
-<td><code>link-name</code></td>
-<td>2.4.4</td>
-<td>A</td>
-<td>19</td>
-<td>11</td>
+<tr role="row">
+<td data-label="Rule" role="cell"><code>link-name</code></td>
+<td data-label="WCAG" role="cell">2.4.4</td>
+<td data-label="Level" role="cell">A</td>
+<td data-label="Instances" role="cell">19</td>
+<td data-label="Pages" role="cell">11</td>
 </tr>
-<tr>
-<td><code>html-has-lang</code></td>
-<td>3.1.1</td>
-<td>A</td>
-<td>9</td>
-<td>9</td>
+<tr role="row">
+<td data-label="Rule" role="cell"><code>html-has-lang</code></td>
+<td data-label="WCAG" role="cell">3.1.1</td>
+<td data-label="Level" role="cell">A</td>
+<td data-label="Instances" role="cell">9</td>
+<td data-label="Pages" role="cell">9</td>
 </tr>
-<tr>
-<td><code>button-name</code></td>
-<td>4.1.2</td>
-<td>A</td>
-<td>6</td>
-<td>6</td>
+<tr role="row">
+<td data-label="Rule" role="cell"><code>button-name</code></td>
+<td data-label="WCAG" role="cell">4.1.2</td>
+<td data-label="Level" role="cell">A</td>
+<td data-label="Instances" role="cell">6</td>
+<td data-label="Pages" role="cell">6</td>
 </tr>
-<tr>
-<td><code>frame-title</code></td>
-<td>4.1.2</td>
-<td>A</td>
-<td>6</td>
-<td>6</td>
+<tr role="row">
+<td data-label="Rule" role="cell"><code>frame-title</code></td>
+<td data-label="WCAG" role="cell">4.1.2</td>
+<td data-label="Level" role="cell">A</td>
+<td data-label="Instances" role="cell">6</td>
+<td data-label="Pages" role="cell">6</td>
 </tr>
-<tr>
-<td><code>select-name</code></td>
-<td>4.1.2</td>
-<td>A</td>
-<td>6</td>
-<td>6</td>
+<tr role="row">
+<td data-label="Rule" role="cell"><code>select-name</code></td>
+<td data-label="WCAG" role="cell">4.1.2</td>
+<td data-label="Level" role="cell">A</td>
+<td data-label="Instances" role="cell">6</td>
+<td data-label="Pages" role="cell">6</td>
 </tr>
-<tr>
-<td><code>target-size</code></td>
-<td>2.5.8</td>
-<td>AA</td>
-<td>6</td>
-<td>6</td>
+<tr role="row">
+<td data-label="Rule" role="cell"><code>target-size</code></td>
+<td data-label="WCAG" role="cell">2.5.8</td>
+<td data-label="Level" role="cell">AA</td>
+<td data-label="Instances" role="cell">6</td>
+<td data-label="Pages" role="cell">6</td>
 </tr>
-<tr>
-<td><code>label</code></td>
-<td>4.1.2</td>
-<td>A</td>
-<td>2</td>
-<td>1</td>
+<tr role="row">
+<td data-label="Rule" role="cell"><code>label</code></td>
+<td data-label="WCAG" role="cell">4.1.2</td>
+<td data-label="Level" role="cell">A</td>
+<td data-label="Instances" role="cell">2</td>
+<td data-label="Pages" role="cell">1</td>
 </tr>
-<tr>
-<td><code>aria-hidden-focus</code></td>
-<td>4.1.2</td>
-<td>A</td>
-<td>1</td>
-<td>1</td>
+<tr role="row">
+<td data-label="Rule" role="cell"><code>aria-hidden-focus</code></td>
+<td data-label="WCAG" role="cell">4.1.2</td>
+<td data-label="Level" role="cell">A</td>
+<td data-label="Instances" role="cell">1</td>
+<td data-label="Pages" role="cell">1</td>
 </tr>
-<tr>
-<td><code>label-content-name-mismatch</code></td>
-<td>2.5.3</td>
-<td>A</td>
-<td>1</td>
-<td>1</td>
+<tr role="row">
+<td data-label="Rule" role="cell"><code>label-content-name-mismatch</code></td>
+<td data-label="WCAG" role="cell">2.5.3</td>
+<td data-label="Level" role="cell">A</td>
+<td data-label="Instances" role="cell">1</td>
+<td data-label="Pages" role="cell">1</td>
 </tr>
 </tbody>
-</table>
-<hr />
+</table></div>
+<hr/>
 <h2>4. Findings by component</h2>
 <h3>Colour tokens — 30 instances, ~0.5h</h3>
 <p><strong><code>color-contrast</code> · WCAG 1.4.3 AA · 30 instances</strong></p>
 <p>Text contrast below 4.5:1. Low-vision users and people on phones outdoors cannot read pale text; secondary content becomes invisible.</p>
 <p><strong>Evidence</strong></p>
 <p><code>http://127.0.0.1:8812/index.html</code></p>
-<pre><code class="language-html">&lt;p class=&quot;muted&quot;&gt;Single origin beans from small farms, roasted every Tuesday.&lt;/p&gt;
+<pre tabindex="0"><code class="language-html">&lt;p class="muted"&gt;Single origin beans from small farms, roasted every Tuesday.&lt;/p&gt;
 </code></pre>
 <p>Selector: <code>body &gt; .muted</code></p>
 <p><code>http://127.0.0.1:8812/shop.html</code></p>
-<pre><code class="language-html">&lt;p class=&quot;muted&quot;&gt;Washed · 250g&lt;/p&gt;
+<pre tabindex="0"><code class="language-html">&lt;p class="muted"&gt;Washed · 250g&lt;/p&gt;
 </code></pre>
 <p>Selector: <code>.card:nth-child(1) &gt; p</code></p>
 <p><em>Fix:</em> Fix the design token: ≥4.5:1 for body text, ≥3:1 for large text. One token change applies site-wide.</p>
@@ -257,11 +272,11 @@ footer .bar{padding:20px 24px}
 <p>Images without alternative text. Screen readers announce the file name or nothing at all; the information carried by the image is lost.</p>
 <p><strong>Evidence</strong></p>
 <p><code>http://127.0.0.1:8812/index.html</code></p>
-<pre><code class="language-html">&lt;img src=&quot;logo.png&quot; width=&quot;120&quot;&gt;
+<pre tabindex="0"><code class="language-html">&lt;img src="logo.png" width="120"&gt;
 </code></pre>
 <p>Selector: <code>img[src$="logo.png"]</code></p>
 <p><code>http://127.0.0.1:8812/shop.html</code></p>
-<pre><code class="language-html">&lt;img src=&quot;logo.png&quot; width=&quot;120&quot;&gt;
+<pre tabindex="0"><code class="language-html">&lt;img src="logo.png" width="120"&gt;
 </code></pre>
 <p>Selector: <code>img[src$="logo.png"]</code></p>
 <p><em>Fix:</em> Add a descriptive alt for content images and alt="" for decorative ones. Enforce it in the image component, not page by page.</p>
@@ -270,11 +285,11 @@ footer .bar{padding:20px 24px}
 <p>Links without discernible text. Keyboard and screen-reader users hear only "link" with no destination; icon-only links are the usual culprit.</p>
 <p><strong>Evidence</strong></p>
 <p><code>http://127.0.0.1:8812/index.html</code></p>
-<pre><code class="language-html">&lt;a href=&quot;index.html&quot;&gt;&lt;img src=&quot;logo.png&quot; width=&quot;120&quot;&gt;&lt;/a&gt;
+<pre tabindex="0"><code class="language-html">&lt;a href="index.html"&gt;&lt;img src="logo.png" width="120"&gt;&lt;/a&gt;
 </code></pre>
 <p>Selector: <code>header &gt; a[href="index.html"]</code></p>
 <p><code>http://127.0.0.1:8812/shop.html</code></p>
-<pre><code class="language-html">&lt;a href=&quot;index.html&quot;&gt;&lt;img src=&quot;logo.png&quot; width=&quot;120&quot;&gt;&lt;/a&gt;
+<pre tabindex="0"><code class="language-html">&lt;a href="index.html"&gt;&lt;img src="logo.png" width="120"&gt;&lt;/a&gt;
 </code></pre>
 <p>Selector: <code>header &gt; a[href="index.html"]</code></p>
 <p><em>Fix:</em> Use real text or an aria-label describing the destination; add names at the icon-link component level.</p>
@@ -283,11 +298,11 @@ footer .bar{padding:20px 24px}
 <p>Missing lang attribute on the document. Screen readers may switch to the wrong pronunciation engine for the whole page.</p>
 <p><strong>Evidence</strong></p>
 <p><code>http://127.0.0.1:8812/index.html</code></p>
-<pre><code class="language-html">&lt;html&gt;
+<pre tabindex="0"><code class="language-html">&lt;html&gt;
 </code></pre>
 <p>Selector: <code>html</code></p>
 <p><code>http://127.0.0.1:8812/shop.html</code></p>
-<pre><code class="language-html">&lt;html&gt;
+<pre tabindex="0"><code class="language-html">&lt;html&gt;
 </code></pre>
 <p>Selector: <code>html</code></p>
 <p><em>Fix:</em> Set <code>&lt;html lang="en"&gt;</code> in the base layout; set per locale on multilingual sites.</p>
@@ -296,11 +311,11 @@ footer .bar{padding:20px 24px}
 <p>Select elements without accessible names. Screen readers announce only "combobox"; users do not know what to choose, common on inquiry forms.</p>
 <p><strong>Evidence</strong></p>
 <p><code>http://127.0.0.1:8812/product1.html</code></p>
-<pre><code class="language-html">&lt;select&gt;&lt;option&gt;250g&lt;/option&gt;&lt;option&gt;1kg&lt;/option&gt;&lt;/select&gt;
+<pre tabindex="0"><code class="language-html">&lt;select&gt;&lt;option&gt;250g&lt;/option&gt;&lt;option&gt;1kg&lt;/option&gt;&lt;/select&gt;
 </code></pre>
 <p>Selector: <code>select</code></p>
 <p><code>http://127.0.0.1:8812/product2.html</code></p>
-<pre><code class="language-html">&lt;select&gt;&lt;option&gt;250g&lt;/option&gt;&lt;option&gt;1kg&lt;/option&gt;&lt;/select&gt;
+<pre tabindex="0"><code class="language-html">&lt;select&gt;&lt;option&gt;250g&lt;/option&gt;&lt;option&gt;1kg&lt;/option&gt;&lt;/select&gt;
 </code></pre>
 <p>Selector: <code>select</code></p>
 <p><em>Fix:</em> Add a <code>&lt;label for&gt;</code> or aria-label, e.g. "Service type".</p>
@@ -308,7 +323,7 @@ footer .bar{padding:20px 24px}
 <p>Form fields without labels. A placeholder is not a label and disappears on input; voice-control users cannot target the field by name.</p>
 <p><strong>Evidence</strong></p>
 <p><code>http://127.0.0.1:8812/contact.html</code></p>
-<pre><code class="language-html">&lt;input type=&quot;email&quot; name=&quot;email&quot;&gt;
+<pre tabindex="0"><code class="language-html">&lt;input type="email" name="email"&gt;
 </code></pre>
 <p>Selector: <code>input</code></p>
 <p><em>Fix:</em> Add a persistent <code>&lt;label for&gt;</code>; keep the placeholder as a hint only.</p>
@@ -317,11 +332,11 @@ footer .bar{padding:20px 24px}
 <p>Buttons without discernible text. An empty button is announced as just "button"; users cannot tell what it does.</p>
 <p><strong>Evidence</strong></p>
 <p><code>http://127.0.0.1:8812/product1.html</code></p>
-<pre><code class="language-html">&lt;button type=&quot;submit&quot;&gt;&lt;/button&gt;
+<pre tabindex="0"><code class="language-html">&lt;button type="submit"&gt;&lt;/button&gt;
 </code></pre>
 <p>Selector: <code>button</code></p>
 <p><code>http://127.0.0.1:8812/product2.html</code></p>
-<pre><code class="language-html">&lt;button type=&quot;submit&quot;&gt;&lt;/button&gt;
+<pre tabindex="0"><code class="language-html">&lt;button type="submit"&gt;&lt;/button&gt;
 </code></pre>
 <p>Selector: <code>button</code></p>
 <p><em>Fix:</em> Put text inside the button or add an aria-label; icon buttons should also have a visible tooltip.</p>
@@ -330,11 +345,11 @@ footer .bar{padding:20px 24px}
 <p>Frames without an accessible name. Screen-reader users cannot tell what the iframe contains — maps, videos and payment widgets included.</p>
 <p><strong>Evidence</strong></p>
 <p><code>http://127.0.0.1:8812/product1.html</code></p>
-<pre><code class="language-html">&lt;iframe src=&quot;map.html&quot; width=&quot;300&quot; height=&quot;200&quot;&gt;&lt;/iframe&gt;
+<pre tabindex="0"><code class="language-html">&lt;iframe src="map.html" width="300" height="200"&gt;&lt;/iframe&gt;
 </code></pre>
 <p>Selector: <code>iframe</code></p>
 <p><code>http://127.0.0.1:8812/product2.html</code></p>
-<pre><code class="language-html">&lt;iframe src=&quot;map.html&quot; width=&quot;300&quot; height=&quot;200&quot;&gt;&lt;/iframe&gt;
+<pre tabindex="0"><code class="language-html">&lt;iframe src="map.html" width="300" height="200"&gt;&lt;/iframe&gt;
 </code></pre>
 <p>Selector: <code>iframe</code></p>
 <p><em>Fix:</em> Add a title to the iframe, e.g. title="Store map".</p>
@@ -343,11 +358,11 @@ footer .bar{padding:20px 24px}
 <p>Touch targets too small. Users with tremors or motor impairments miss the target on mobile, especially cookie and close buttons.</p>
 <p><strong>Evidence</strong></p>
 <p><code>http://127.0.0.1:8812/product1.html</code></p>
-<pre><code class="language-html">&lt;button type=&quot;submit&quot;&gt;&lt;/button&gt;
+<pre tabindex="0"><code class="language-html">&lt;button type="submit"&gt;&lt;/button&gt;
 </code></pre>
 <p>Selector: <code>button</code></p>
 <p><code>http://127.0.0.1:8812/product2.html</code></p>
-<pre><code class="language-html">&lt;button type=&quot;submit&quot;&gt;&lt;/button&gt;
+<pre tabindex="0"><code class="language-html">&lt;button type="submit"&gt;&lt;/button&gt;
 </code></pre>
 <p>Selector: <code>button</code></p>
 <p><em>Fix:</em> Make the target at least 24×24 CSS px, ideally 44×44.</p>
@@ -356,7 +371,7 @@ footer .bar{padding:20px 24px}
 <p>Focusable content inside aria-hidden elements. Tab moves focus into an invisible menu; the focus indicator appears to vanish.</p>
 <p><strong>Evidence</strong></p>
 <p><code>http://127.0.0.1:8812/contact.html</code></p>
-<pre><code class="language-html">&lt;div id=&quot;mobile-menu&quot; aria-hidden=&quot;true&quot;&gt;&lt;a href=&quot;index.html&quot;&gt;Home&lt;/a&gt;&lt;a href=&quot;shop.html&quot;&gt;Shop&lt;/a&gt;&lt;/div&gt;
+<pre tabindex="0"><code class="language-html">&lt;div id="mobile-menu" aria-hidden="true"&gt;&lt;a href="index.html"&gt;Home&lt;/a&gt;&lt;a href="shop.html"&gt;Shop&lt;/a&gt;&lt;/div&gt;
 </code></pre>
 <p>Selector: <code>#mobile-menu</code></p>
 <p><em>Fix:</em> Use inert or display:none while hidden; restore when the menu opens.</p>
@@ -365,324 +380,324 @@ footer .bar{padding:20px 24px}
 <p>Accessible name does not contain visible text. Voice-control users say the visible label and the command does not match, so the button cannot be activated.</p>
 <p><strong>Evidence</strong></p>
 <p><code>http://127.0.0.1:8812/privacy.html</code></p>
-<pre><code class="language-html">&lt;a class=&quot;fab&quot; href=&quot;shop.html&quot; aria-label=&quot;Browse the full coffee catalogue&quot;&gt;Shop&lt;/a&gt;
+<pre tabindex="0"><code class="language-html">&lt;a class="fab" href="shop.html" aria-label="Browse the full coffee catalogue"&gt;Shop&lt;/a&gt;
 </code></pre>
 <p>Selector: <code>.fab</code></p>
 <p><em>Fix:</em> Start the aria-label with the visible text, then add context; never omit the visible label from the name.</p>
-<hr />
+<hr/>
 <h2>5. Root-cause view</h2>
-<table>
-<thead>
-<tr>
-<th>Shared component</th>
-<th>Instances</th>
-<th>Est. hours</th>
+<div aria-label="报告表格" class="tablewrap" role="region" tabindex="0"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">Shared component</th>
+<th role="columnheader">Instances</th>
+<th role="columnheader">Est. hours</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>Colour tokens</td>
-<td>30</td>
-<td>0.5</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Shared component" role="cell">Colour tokens</td>
+<td data-label="Instances" role="cell">30</td>
+<td data-label="Est. hours" role="cell">0.5</td>
 </tr>
-<tr>
-<td>Image component</td>
-<td>28</td>
-<td>1.0</td>
+<tr role="row">
+<td data-label="Shared component" role="cell">Image component</td>
+<td data-label="Instances" role="cell">28</td>
+<td data-label="Est. hours" role="cell">1.0</td>
 </tr>
-<tr>
-<td>Link / icon component</td>
-<td>19</td>
-<td>1.0</td>
+<tr role="row">
+<td data-label="Shared component" role="cell">Link / icon component</td>
+<td data-label="Instances" role="cell">19</td>
+<td data-label="Est. hours" role="cell">1.0</td>
 </tr>
-<tr>
-<td>Base layout</td>
-<td>9</td>
-<td>0.2</td>
+<tr role="row">
+<td data-label="Shared component" role="cell">Base layout</td>
+<td data-label="Instances" role="cell">9</td>
+<td data-label="Est. hours" role="cell">0.2</td>
 </tr>
-<tr>
-<td>Form field component</td>
-<td>8</td>
-<td>1.2</td>
+<tr role="row">
+<td data-label="Shared component" role="cell">Form field component</td>
+<td data-label="Instances" role="cell">8</td>
+<td data-label="Est. hours" role="cell">1.2</td>
 </tr>
-<tr>
-<td>Button component</td>
-<td>6</td>
-<td>0.5</td>
+<tr role="row">
+<td data-label="Shared component" role="cell">Button component</td>
+<td data-label="Instances" role="cell">6</td>
+<td data-label="Est. hours" role="cell">0.5</td>
 </tr>
-<tr>
-<td>Embed component</td>
-<td>6</td>
-<td>0.2</td>
+<tr role="row">
+<td data-label="Shared component" role="cell">Embed component</td>
+<td data-label="Instances" role="cell">6</td>
+<td data-label="Est. hours" role="cell">0.2</td>
 </tr>
-<tr>
-<td>Touch target</td>
-<td>6</td>
-<td>0.5</td>
+<tr role="row">
+<td data-label="Shared component" role="cell">Touch target</td>
+<td data-label="Instances" role="cell">6</td>
+<td data-label="Est. hours" role="cell">0.5</td>
 </tr>
-<tr>
-<td>Menu component</td>
-<td>1</td>
-<td>0.5</td>
+<tr role="row">
+<td data-label="Shared component" role="cell">Menu component</td>
+<td data-label="Instances" role="cell">1</td>
+<td data-label="Est. hours" role="cell">0.5</td>
 </tr>
-<tr>
-<td>Floating action button</td>
-<td>1</td>
-<td>0.2</td>
+<tr role="row">
+<td data-label="Shared component" role="cell">Floating action button</td>
+<td data-label="Instances" role="cell">1</td>
+<td data-label="Est. hours" role="cell">0.2</td>
 </tr>
-<tr>
-<td><strong>Total</strong></td>
-<td><strong>114</strong></td>
-<td><strong>6.0</strong></td>
+<tr role="row">
+<td data-label="Shared component" role="cell"><strong>Total</strong></td>
+<td data-label="Instances" role="cell"><strong>114</strong></td>
+<td data-label="Est. hours" role="cell"><strong>6.0</strong></td>
 </tr>
 </tbody>
-</table>
-<hr />
+</table></div>
+<hr/>
 <h2>6. Remediation roadmap</h2>
 <p><strong>Now (this sprint)</strong> — Colour tokens, Image component, Form field component, Button component</p>
 <p><strong>Next (this month)</strong> — Link / icon component, Base layout, Embed component, Touch target</p>
 <p><strong>Then (next release)</strong> — heading structure, focus-visible states, keyboard pass on the checkout path.</p>
 <p><strong>Verify</strong> — re-run the same rule set after fixes; the same rule IDs should report zero.</p>
-<hr />
+<hr/>
 <h2>7. Accessibility statement (draft, EAA format)</h2>
 <blockquote>
 <p>Northwind Coffee is committed to making its website accessible to all users. This site aims to conform to WCAG 2.2 Level AA and, where applicable, the European Accessibility Act (Directive (EU) 2019/882). An automated baseline audit was completed on 2026-12-04; known limitations are listed below. For accessibility issues, contact hello@demo-agency.com. We aim to respond within 5 business days.</p>
 <p>Known limitations: third-party checkout and embedded widgets are outside the scope of this baseline; PDF documents have not yet been remediated.</p>
 </blockquote>
 <p><em>Statements must reflect the actual state of the site. Do not publish before critical findings are fixed.</em></p>
-<hr />
+<hr/>
 <h2>8. Coverage and disclaimer</h2>
 <p>This report is an automated baseline produced with axe-core. It identifies rule-detectable barriers and does not certify WCAG conformance. Automated testing covers an estimated 20–30% of success criteria by count; it does not replace manual keyboard, screen-reader or cognitive testing. Legal advice is not included. Re-scan cadence: monthly, or after any theme, app or template change.</p>
 <h3>Manual observations (not rule violations)</h3>
 <ul>
 <li>No <code>&lt;h1&gt;</code> on http://127.0.0.1:8812/index.html</li>
 </ul>
-<hr />
+<hr/>
 <h2>Appendix A — Page-by-page matrix</h2>
-<table>
-<thead>
-<tr>
-<th>Page</th>
-<th>Rules</th>
-<th>Instances</th>
+<div aria-label="报告表格" class="tablewrap" role="region" tabindex="0"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">Page</th>
+<th role="columnheader">Rules</th>
+<th role="columnheader">Instances</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td><code>http://127.0.0.1:8812/index.html</code></td>
-<td>4</td>
-<td>13</td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/index.html</code></td>
+<td data-label="Rules" role="cell">4</td>
+<td data-label="Instances" role="cell">13</td>
 </tr>
-<tr>
-<td><code>http://127.0.0.1:8812/shop.html</code></td>
-<td>4</td>
-<td>22</td>
+<tr role="row">
+<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/shop.html</code></td>
+<td data-label="Rules" role="cell">4</td>
+<td data-label="Instances" role="cell">22</td>
 </tr>
-<tr>
-<td><code>http://127.0.0.1:8812/about.html</code></td>
-<td>4</td>
-<td>7</td>
+<tr role="row">
+<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/about.html</code></td>
+<td data-label="Rules" role="cell">4</td>
+<td data-label="Instances" role="cell">7</td>
 </tr>
-<tr>
-<td><code>http://127.0.0.1:8812/contact.html</code></td>
-<td>5</td>
-<td>7</td>
+<tr role="row">
+<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/contact.html</code></td>
+<td data-label="Rules" role="cell">5</td>
+<td data-label="Instances" role="cell">7</td>
 </tr>
-<tr>
-<td><code>http://127.0.0.1:8812/privacy.html</code></td>
-<td>4</td>
-<td>5</td>
+<tr role="row">
+<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/privacy.html</code></td>
+<td data-label="Rules" role="cell">4</td>
+<td data-label="Instances" role="cell">5</td>
 </tr>
-<tr>
-<td><code>http://127.0.0.1:8812/product1.html</code></td>
-<td>8</td>
-<td>10</td>
+<tr role="row">
+<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/product1.html</code></td>
+<td data-label="Rules" role="cell">8</td>
+<td data-label="Instances" role="cell">10</td>
 </tr>
-<tr>
-<td><code>http://127.0.0.1:8812/product2.html</code></td>
-<td>8</td>
-<td>10</td>
+<tr role="row">
+<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/product2.html</code></td>
+<td data-label="Rules" role="cell">8</td>
+<td data-label="Instances" role="cell">10</td>
 </tr>
-<tr>
-<td><code>http://127.0.0.1:8812/product3.html</code></td>
-<td>8</td>
-<td>10</td>
+<tr role="row">
+<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/product3.html</code></td>
+<td data-label="Rules" role="cell">8</td>
+<td data-label="Instances" role="cell">10</td>
 </tr>
-<tr>
-<td><code>http://127.0.0.1:8812/product4.html</code></td>
-<td>8</td>
-<td>10</td>
+<tr role="row">
+<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/product4.html</code></td>
+<td data-label="Rules" role="cell">8</td>
+<td data-label="Instances" role="cell">10</td>
 </tr>
-<tr>
-<td><code>http://127.0.0.1:8812/product5.html</code></td>
-<td>8</td>
-<td>10</td>
+<tr role="row">
+<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/product5.html</code></td>
+<td data-label="Rules" role="cell">8</td>
+<td data-label="Instances" role="cell">10</td>
 </tr>
-<tr>
-<td><code>http://127.0.0.1:8812/product6.html</code></td>
-<td>8</td>
-<td>10</td>
+<tr role="row">
+<td data-label="Page" role="cell"><code>http://127.0.0.1:8812/product6.html</code></td>
+<td data-label="Rules" role="cell">8</td>
+<td data-label="Instances" role="cell">10</td>
 </tr>
 </tbody>
-</table>
-<hr />
+</table></div>
+<hr/>
 <h2>Appendix B — Full findings register</h2>
 <p>Every rule-detectable instance, with selector for developer hand-off.</p>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Page</th>
-<th>Rule</th>
-<th>WCAG</th>
-<th>Selector</th>
+<div aria-label="报告表格" class="tablewrap" role="region" tabindex="0"><table role="table">
+<thead role="rowgroup">
+<tr role="row">
+<th role="columnheader">#</th>
+<th role="columnheader">Page</th>
+<th role="columnheader">Rule</th>
+<th role="columnheader">WCAG</th>
+<th role="columnheader">Selector</th>
 </tr>
 </thead>
-<tbody>
-<tr>
-<td>1</td>
-<td><code>index.html</code></td>
-<td><code>color-contrast</code></td>
-<td>1.4.3</td>
-<td><code>body &gt; .muted</code></td>
+<tbody role="rowgroup">
+<tr role="row">
+<td data-label="#" role="cell">1</td>
+<td data-label="Page" role="cell"><code>index.html</code></td>
+<td data-label="Rule" role="cell"><code>color-contrast</code></td>
+<td data-label="WCAG" role="cell">1.4.3</td>
+<td data-label="Selector" role="cell"><code>body &gt; .muted</code></td>
 </tr>
-<tr>
-<td>2</td>
-<td><code>index.html</code></td>
-<td><code>color-contrast</code></td>
-<td>1.4.3</td>
-<td><code>.card:nth-child(1) &gt; .muted</code></td>
+<tr role="row">
+<td data-label="#" role="cell">2</td>
+<td data-label="Page" role="cell"><code>index.html</code></td>
+<td data-label="Rule" role="cell"><code>color-contrast</code></td>
+<td data-label="WCAG" role="cell">1.4.3</td>
+<td data-label="Selector" role="cell"><code>.card:nth-child(1) &gt; .muted</code></td>
 </tr>
-<tr>
-<td>3</td>
-<td><code>index.html</code></td>
-<td><code>color-contrast</code></td>
-<td>1.4.3</td>
-<td><code>.card:nth-child(2) &gt; .muted</code></td>
+<tr role="row">
+<td data-label="#" role="cell">3</td>
+<td data-label="Page" role="cell"><code>index.html</code></td>
+<td data-label="Rule" role="cell"><code>color-contrast</code></td>
+<td data-label="WCAG" role="cell">1.4.3</td>
+<td data-label="Selector" role="cell"><code>.card:nth-child(2) &gt; .muted</code></td>
 </tr>
-<tr>
-<td>4</td>
-<td><code>index.html</code></td>
-<td><code>color-contrast</code></td>
-<td>1.4.3</td>
-<td><code>.card:nth-child(3) &gt; .muted</code></td>
+<tr role="row">
+<td data-label="#" role="cell">4</td>
+<td data-label="Page" role="cell"><code>index.html</code></td>
+<td data-label="Rule" role="cell"><code>color-contrast</code></td>
+<td data-label="WCAG" role="cell">1.4.3</td>
+<td data-label="Selector" role="cell"><code>.card:nth-child(3) &gt; .muted</code></td>
 </tr>
-<tr>
-<td>5</td>
-<td><code>index.html</code></td>
-<td><code>color-contrast</code></td>
-<td>1.4.3</td>
-<td><code>footer &gt; .muted</code></td>
+<tr role="row">
+<td data-label="#" role="cell">5</td>
+<td data-label="Page" role="cell"><code>index.html</code></td>
+<td data-label="Rule" role="cell"><code>color-contrast</code></td>
+<td data-label="WCAG" role="cell">1.4.3</td>
+<td data-label="Selector" role="cell"><code>footer &gt; .muted</code></td>
 </tr>
-<tr>
-<td>6</td>
-<td><code>index.html</code></td>
-<td><code>html-has-lang</code></td>
-<td>3.1.1</td>
-<td><code>html</code></td>
+<tr role="row">
+<td data-label="#" role="cell">6</td>
+<td data-label="Page" role="cell"><code>index.html</code></td>
+<td data-label="Rule" role="cell"><code>html-has-lang</code></td>
+<td data-label="WCAG" role="cell">3.1.1</td>
+<td data-label="Selector" role="cell"><code>html</code></td>
 </tr>
-<tr>
-<td>7</td>
-<td><code>index.html</code></td>
-<td><code>image-alt</code></td>
-<td>1.1.1</td>
-<td><code>img[src$="logo.png"]</code></td>
+<tr role="row">
+<td data-label="#" role="cell">7</td>
+<td data-label="Page" role="cell"><code>index.html</code></td>
+<td data-label="Rule" role="cell"><code>image-alt</code></td>
+<td data-label="WCAG" role="cell">1.1.1</td>
+<td data-label="Selector" role="cell"><code>img[src$="logo.png"]</code></td>
 </tr>
-<tr>
-<td>8</td>
-<td><code>index.html</code></td>
-<td><code>image-alt</code></td>
-<td>1.1.1</td>
-<td><code>img[src$="beans.png"]</code></td>
+<tr role="row">
+<td data-label="#" role="cell">8</td>
+<td data-label="Page" role="cell"><code>index.html</code></td>
+<td data-label="Rule" role="cell"><code>image-alt</code></td>
+<td data-label="WCAG" role="cell">1.1.1</td>
+<td data-label="Selector" role="cell"><code>img[src$="beans.png"]</code></td>
 </tr>
-<tr>
-<td>9</td>
-<td><code>index.html</code></td>
-<td><code>image-alt</code></td>
-<td>1.1.1</td>
-<td><code>img[src$="e1.png"]</code></td>
+<tr role="row">
+<td data-label="#" role="cell">9</td>
+<td data-label="Page" role="cell"><code>index.html</code></td>
+<td data-label="Rule" role="cell"><code>image-alt</code></td>
+<td data-label="WCAG" role="cell">1.1.1</td>
+<td data-label="Selector" role="cell"><code>img[src$="e1.png"]</code></td>
 </tr>
-<tr>
-<td>10</td>
-<td><code>index.html</code></td>
-<td><code>image-alt</code></td>
-<td>1.1.1</td>
-<td><code>img[src$="c1.png"]</code></td>
+<tr role="row">
+<td data-label="#" role="cell">10</td>
+<td data-label="Page" role="cell"><code>index.html</code></td>
+<td data-label="Rule" role="cell"><code>image-alt</code></td>
+<td data-label="WCAG" role="cell">1.1.1</td>
+<td data-label="Selector" role="cell"><code>img[src$="c1.png"]</code></td>
 </tr>
-<tr>
-<td>11</td>
-<td><code>index.html</code></td>
-<td><code>image-alt</code></td>
-<td>1.1.1</td>
-<td><code>img[src$="k1.png"]</code></td>
+<tr role="row">
+<td data-label="#" role="cell">11</td>
+<td data-label="Page" role="cell"><code>index.html</code></td>
+<td data-label="Rule" role="cell"><code>image-alt</code></td>
+<td data-label="WCAG" role="cell">1.1.1</td>
+<td data-label="Selector" role="cell"><code>img[src$="k1.png"]</code></td>
 </tr>
-<tr>
-<td>12</td>
-<td><code>index.html</code></td>
-<td><code>link-name</code></td>
-<td>2.4.4</td>
-<td><code>header &gt; a[href="index.html"]</code></td>
+<tr role="row">
+<td data-label="#" role="cell">12</td>
+<td data-label="Page" role="cell"><code>index.html</code></td>
+<td data-label="Rule" role="cell"><code>link-name</code></td>
+<td data-label="WCAG" role="cell">2.4.4</td>
+<td data-label="Selector" role="cell"><code>header &gt; a[href="index.html"]</code></td>
 </tr>
-<tr>
-<td>13</td>
-<td><code>index.html</code></td>
-<td><code>link-name</code></td>
-<td>2.4.4</td>
-<td><code>p:nth-child(6) &gt; a[href$="shop.html"]</code></td>
+<tr role="row">
+<td data-label="#" role="cell">13</td>
+<td data-label="Page" role="cell"><code>index.html</code></td>
+<td data-label="Rule" role="cell"><code>link-name</code></td>
+<td data-label="WCAG" role="cell">2.4.4</td>
+<td data-label="Selector" role="cell"><code>p:nth-child(6) &gt; a[href$="shop.html"]</code></td>
 </tr>
-<tr>
-<td>14</td>
-<td><code>shop.html</code></td>
-<td><code>color-contrast</code></td>
-<td>1.4.3</td>
-<td><code>.card:nth-child(1) &gt; p</code></td>
+<tr role="row">
+<td data-label="#" role="cell">14</td>
+<td data-label="Page" role="cell"><code>shop.html</code></td>
+<td data-label="Rule" role="cell"><code>color-contrast</code></td>
+<td data-label="WCAG" role="cell">1.4.3</td>
+<td data-label="Selector" role="cell"><code>.card:nth-child(1) &gt; p</code></td>
 </tr>
-<tr>
-<td>15</td>
-<td><code>shop.html</code></td>
-<td><code>color-contrast</code></td>
-<td>1.4.3</td>
-<td><code>.card:nth-child(2) &gt; p</code></td>
+<tr role="row">
+<td data-label="#" role="cell">15</td>
+<td data-label="Page" role="cell"><code>shop.html</code></td>
+<td data-label="Rule" role="cell"><code>color-contrast</code></td>
+<td data-label="WCAG" role="cell">1.4.3</td>
+<td data-label="Selector" role="cell"><code>.card:nth-child(2) &gt; p</code></td>
 </tr>
-<tr>
-<td>16</td>
-<td><code>shop.html</code></td>
-<td><code>color-contrast</code></td>
-<td>1.4.3</td>
-<td><code>.card:nth-child(3) &gt; p</code></td>
+<tr role="row">
+<td data-label="#" role="cell">16</td>
+<td data-label="Page" role="cell"><code>shop.html</code></td>
+<td data-label="Rule" role="cell"><code>color-contrast</code></td>
+<td data-label="WCAG" role="cell">1.4.3</td>
+<td data-label="Selector" role="cell"><code>.card:nth-child(3) &gt; p</code></td>
 </tr>
-<tr>
-<td>17</td>
-<td><code>shop.html</code></td>
-<td><code>color-contrast</code></td>
-<td>1.4.3</td>
-<td><code>.card:nth-child(4) &gt; p</code></td>
+<tr role="row">
+<td data-label="#" role="cell">17</td>
+<td data-label="Page" role="cell"><code>shop.html</code></td>
+<td data-label="Rule" role="cell"><code>color-contrast</code></td>
+<td data-label="WCAG" role="cell">1.4.3</td>
+<td data-label="Selector" role="cell"><code>.card:nth-child(4) &gt; p</code></td>
 </tr>
-<tr>
-<td>18</td>
-<td><code>shop.html</code></td>
-<td><code>color-contrast</code></td>
-<td>1.4.3</td>
-<td><code>.card:nth-child(5) &gt; p</code></td>
+<tr role="row">
+<td data-label="#" role="cell">18</td>
+<td data-label="Page" role="cell"><code>shop.html</code></td>
+<td data-label="Rule" role="cell"><code>color-contrast</code></td>
+<td data-label="WCAG" role="cell">1.4.3</td>
+<td data-label="Selector" role="cell"><code>.card:nth-child(5) &gt; p</code></td>
 </tr>
-<tr>
-<td>19</td>
-<td><code>shop.html</code></td>
-<td><code>color-contrast</code></td>
-<td>1.4.3</td>
-<td><code>.card:nth-child(6) &gt; p</code></td>
+<tr role="row">
+<td data-label="#" role="cell">19</td>
+<td data-label="Page" role="cell"><code>shop.html</code></td>
+<td data-label="Rule" role="cell"><code>color-contrast</code></td>
+<td data-label="WCAG" role="cell">1.4.3</td>
+<td data-label="Selector" role="cell"><code>.card:nth-child(6) &gt; p</code></td>
 </tr>
-<tr>
-<td>20</td>
-<td><code>shop.html</code></td>
-<td><code>color-contrast</code></td>
-<td>1.4.3</td>
-<td><code>footer &gt; p</code></td>
+<tr role="row">
+<td data-label="#" role="cell">20</td>
+<td data-label="Page" role="cell"><code>shop.html</code></td>
+<td data-label="Rule" role="cell"><code>color-contrast</code></td>
+<td data-label="WCAG" role="cell">1.4.3</td>
+<td data-label="Selector" role="cell"><code>footer &gt; p</code></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><em>Preview: 20 of 114 rows shown; the remainder follows the same rule and component pattern. The full register ships in the PDF.</em></p>
-<hr />
+<hr/>
 <h2>Appendix C — Glossary</h2>
 <ul>
 <li><strong>WCAG 2.2 AA</strong> — the conformance level referenced by the ADA (US) and EN 301 549 / EAA (EU).</li>
@@ -692,5 +707,5 @@ footer .bar{padding:20px 24px}
 <li><strong>Critical / serious</strong> — axe impact levels: blocks a task / major friction.</li>
 </ul>
 </main>
-<footer><div class="bar"><span>Sample only · automated baseline · not a certification</span></div></footer>
+<footer><div class="bar"><span>Demo Agency · white-label sample · automated baseline, not a certification</span></div></footer>
 </body></html>
