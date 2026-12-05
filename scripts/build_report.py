@@ -78,7 +78,7 @@ def main():
     title = f"Accessibility Baseline Report — {meta['client']}"
     L = []
     L += [f"# {title}", "",
-          f"**Prepared for:** {meta['agency']}  ",
+          f"**Prepared for:** {meta['client']}  ",
           f"**Prepared by:** {meta.get('prepared_by', '')}  ",
           f"**Site:** {meta['site']}  ",
           f"**Date:** {meta['date']}  ",
@@ -165,7 +165,7 @@ def main():
           "", "**Verify** — re-run the same rule set after fixes; the same rule IDs should report zero.", "", "---", ""]
 
     L += ["## 7. Accessibility statement (draft, EAA format)", "",
-          f"> {meta['agency']} is committed to making {meta['client']}'s website accessible to all users. "
+          f"> {meta['client']} is committed to making its website accessible to all users. "
           f"This site aims to conform to WCAG 2.2 Level AA and, where applicable, the European Accessibility Act "
           f"(Directive (EU) 2019/882). An automated baseline audit was completed on {meta['date']}; known "
           f"limitations are listed below. For accessibility issues, contact {meta.get('contact', '[email]')}. "
